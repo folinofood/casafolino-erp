@@ -1,0 +1,521 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+  <!-- =========================================================
+       HOMEPAGE CASAFOLINO
+       Pagina principale del sito — modificabile via Website Builder
+       ========================================================= -->
+
+  <record id="casafolino_homepage" model="website.page">
+    <field name="name">Casafolino — Home</field>
+    <field name="url">/</field>
+    <field name="website_published">True</field>
+    <field name="view_id" ref="casafolino_homepage_view"/>
+  </record>
+
+  <record id="casafolino_homepage_view" model="ir.ui.view">
+    <field name="name">casafolino.homepage</field>
+    <field name="type">qweb</field>
+    <field name="key">theme_casafolino.casafolino_homepage</field>
+    <field name="arch" type="xml">
+
+      <t t-name="theme_casafolino.casafolino_homepage">
+        <t t-call="website.layout">
+          <t t-set="pageName" t-value="'homepage'"/>
+
+          <!-- ═══════════════════════════════════════════════════
+               1. HERO — Full Viewport
+               ═══════════════════════════════════════════════════ -->
+          <section class="cf-hero oe_structure" id="hero_main" data-snippet="s_cf_hero_banner">
+            <!-- Background con gradiente — sostituire con immagine reale -->
+            <div class="cf-hero__bg"
+                 style="background: linear-gradient(135deg, #0d1a26 0%, #1C2B3A 40%, #2a3d52 100%);">
+              <!-- Elemento decorativo: pattern geometrico -->
+              <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.04;" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <pattern id="geo" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse">
+                    <path d="M0 40 L40 0 L80 40 L40 80 Z" fill="none" stroke="#B8943C" stroke-width="0.8"/>
+                  </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#geo)"/>
+              </svg>
+            </div>
+
+            <div class="container">
+              <div class="cf-hero__content cf-animate-up">
+                <div class="cf-hero__eyebrow">Design Artigianale Italiano</div>
+                <h1 class="cf-hero__title">
+                  L'arte dell'abitare,<br/>
+                  <em>su misura per te.</em>
+                </h1>
+                <p class="cf-hero__subtitle">
+                  Cucine, soggiorni e camere di altissima qualità.
+                  Materiali selezionati, lavorazione artigianale, design
+                  che attraversa il tempo.
+                </p>
+                <div class="cf-hero__actions">
+                  <a href="/shop" class="btn btn-gold btn-lg">Esplora le Collezioni</a>
+                  <a href="/rivenditori" class="btn btn-outline-light btn-lg">Programma Rivenditori</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="cf-hero__scroll">
+              <span>Scorri</span>
+              <i class="fa fa-angle-down"/>
+            </div>
+          </section>
+
+          <!-- ═══════════════════════════════════════════════════
+               2. BRAND VALUES
+               ═══════════════════════════════════════════════════ -->
+          <section class="cf-values oe_structure" id="brand_values">
+            <div class="container">
+              <div class="row gy-3">
+
+                <div class="col-6 col-md-3">
+                  <div class="cf-value-item">
+                    <div class="cf-value-item__icon"><i class="fa fa-leaf"/></div>
+                    <div class="cf-value-item__title">Sostenibilità</div>
+                    <div class="cf-value-item__text">Legni certificati FSC® e materiali eco-compatibili</div>
+                  </div>
+                </div>
+
+                <div class="col-6 col-md-3">
+                  <div class="cf-value-item">
+                    <div class="cf-value-item__icon"><i class="fa fa-diamond"/></div>
+                    <div class="cf-value-item__title">Qualità</div>
+                    <div class="cf-value-item__text">Processo produttivo certificato ISO 9001</div>
+                  </div>
+                </div>
+
+                <div class="col-6 col-md-3">
+                  <div class="cf-value-item">
+                    <div class="cf-value-item__icon"><i class="fa fa-pencil-square-o"/></div>
+                    <div class="cf-value-item__title">Design</div>
+                    <div class="cf-value-item__text">Progettazione personalizzata con i nostri designer</div>
+                  </div>
+                </div>
+
+                <div class="col-6 col-md-3">
+                  <div class="cf-value-item">
+                    <div class="cf-value-item__icon"><i class="fa fa-headphones"/></div>
+                    <div class="cf-value-item__title">Supporto</div>
+                    <div class="cf-value-item__text">Assistenza dedicata per rivenditori e clienti finali</div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </section>
+
+          <!-- ═══════════════════════════════════════════════════
+               3. COLLEZIONI
+               ═══════════════════════════════════════════════════ -->
+          <section class="cf-section cf-collections oe_structure" id="collections_grid">
+            <div class="container">
+
+              <div class="cf-section-title">
+                <span class="cf-label">Le nostre collezioni</span>
+                <h2>Ambienti pensati<br/>per ogni spazio</h2>
+                <p>Dalla cucina al soggiorno, dalla camera da letto all'ufficio.
+                   Ogni ambiente è progettato per durare e stupire.</p>
+              </div>
+
+              <div class="row g-3">
+
+                <!-- Card grande: Cucine -->
+                <div class="col-lg-6">
+                  <a href="/shop?categ=cucine" class="cf-collection-card d-block">
+                    <div class="cf-collection-card__img-wrap" style="aspect-ratio:4/5;">
+                      <!-- Placeholder gradiente — sostituire con foto prodotto -->
+                      <div style="width:100%;height:100%;background:linear-gradient(160deg,#2a3d52 0%,#1C2B3A 50%,#0d1520 100%);display:flex;align-items:center;justify-content:center;">
+                        <i class="fa fa-cutlery" style="font-size:4rem;color:rgba(184,148,60,0.25);"/>
+                      </div>
+                    </div>
+                    <div class="cf-collection-card__overlay"/>
+                    <div class="cf-collection-card__content">
+                      <div class="cf-collection-card__label">Collezione</div>
+                      <div class="cf-collection-card__title">Cucine</div>
+                      <div class="cf-collection-card__cta">
+                        Scopri <i class="fa fa-arrow-right"/>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+
+                <!-- Col destra: 2 card impilate -->
+                <div class="col-lg-6">
+                  <div class="row g-3">
+
+                    <div class="col-12">
+                      <a href="/shop?categ=soggiorni" class="cf-collection-card d-block">
+                        <div class="cf-collection-card__img-wrap" style="aspect-ratio:16/7;">
+                          <div style="width:100%;height:100%;background:linear-gradient(160deg,#2a3d52 0%,#3a4d62 100%);display:flex;align-items:center;justify-content:center;">
+                            <i class="fa fa-couch" style="font-size:3rem;color:rgba(184,148,60,0.2);"/>
+                          </div>
+                        </div>
+                        <div class="cf-collection-card__overlay"/>
+                        <div class="cf-collection-card__content">
+                          <div class="cf-collection-card__label">Collezione</div>
+                          <div class="cf-collection-card__title">Soggiorni</div>
+                          <div class="cf-collection-card__cta">Scopri <i class="fa fa-arrow-right"/></div>
+                        </div>
+                      </a>
+                    </div>
+
+                    <div class="col-sm-6">
+                      <a href="/shop?categ=camere" class="cf-collection-card d-block">
+                        <div class="cf-collection-card__img-wrap" style="aspect-ratio:4/3;">
+                          <div style="width:100%;height:100%;background:linear-gradient(160deg,#3a3050 0%,#251a35 100%);display:flex;align-items:center;justify-content:center;">
+                            <i class="fa fa-bed" style="font-size:2.5rem;color:rgba(184,148,60,0.2);"/>
+                          </div>
+                        </div>
+                        <div class="cf-collection-card__overlay"/>
+                        <div class="cf-collection-card__content">
+                          <div class="cf-collection-card__label">Collezione</div>
+                          <div class="cf-collection-card__title">Camere</div>
+                          <div class="cf-collection-card__cta">Scopri <i class="fa fa-arrow-right"/></div>
+                        </div>
+                      </a>
+                    </div>
+
+                    <div class="col-sm-6">
+                      <a href="/shop?categ=ufficio" class="cf-collection-card d-block">
+                        <div class="cf-collection-card__img-wrap" style="aspect-ratio:4/3;">
+                          <div style="width:100%;height:100%;background:linear-gradient(160deg,#1e3a30 0%,#132820 100%);display:flex;align-items:center;justify-content:center;">
+                            <i class="fa fa-briefcase" style="font-size:2.5rem;color:rgba(184,148,60,0.2);"/>
+                          </div>
+                        </div>
+                        <div class="cf-collection-card__overlay"/>
+                        <div class="cf-collection-card__content">
+                          <div class="cf-collection-card__label">Collezione</div>
+                          <div class="cf-collection-card__title">Ufficio</div>
+                          <div class="cf-collection-card__cta">Scopri <i class="fa fa-arrow-right"/></div>
+                        </div>
+                      </a>
+                    </div>
+
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="text-center mt-4">
+                <a href="/shop" class="btn btn-primary btn-lg">Vedi tutte le Collezioni</a>
+              </div>
+
+            </div>
+          </section>
+
+          <!-- ═══════════════════════════════════════════════════
+               4. BRAND STORY
+               ═══════════════════════════════════════════════════ -->
+          <section class="cf-section cf-about oe_structure" id="brand_story">
+            <div class="container">
+              <div class="row align-items-center gy-5">
+
+                <div class="col-lg-6">
+                  <div class="cf-about__media">
+                    <!-- Placeholder: sostituire con foto atelier/laboratorio -->
+                    <div style="width:100%;min-height:480px;background:linear-gradient(135deg,#E5DDD0 0%,#D4C8B8 100%);border-radius:3px;display:flex;align-items:center;justify-content:center;position:relative;">
+                      <i class="fa fa-home" style="font-size:5rem;color:rgba(28,43,58,0.15);"/>
+                      <!-- Anno fondazione sovrapposto -->
+                      <div style="position:absolute;bottom:2rem;right:2rem;background:var(--cf-navy);color:#fff;padding:1.2rem 1.5rem;border-radius:3px;text-align:center;">
+                        <div style="font-family:'Cormorant Garamond',Georgia,serif;font-size:2.2rem;font-weight:300;color:#B8943C;line-height:1;">2004</div>
+                        <div style="font-family:'Space Grotesk',sans-serif;font-size:0.65rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.6);margin-top:0.2rem;">Anno di fondazione</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-lg-6">
+                  <div class="cf-about__content">
+                    <span class="cf-label">La nostra storia</span>
+                    <h2 class="mt-2">Vent'anni di<br/>artigianato italiano</h2>
+                    <hr class="cf-divider cf-divider-left mt-3 mb-3"/>
+                    <blockquote>
+                      "Ogni pezzo che usciamo dal nostro laboratorio porta
+                      con sé l'identità di chi lo abiterà."
+                    </blockquote>
+                    <p style="color:#5a5550;font-size:0.95rem;line-height:1.75;">
+                      Nati a Vicenza nel 2004, abbiamo costruito la nostra reputazione
+                      sulla qualità dei materiali e sulla cura del dettaglio. Oggi lavoriamo
+                      con oltre 100 rivenditori selezionati in tutta Italia, portando il
+                      design italiano nelle case di migliaia di famiglie.
+                    </p>
+                    <p style="color:#5a5550;font-size:0.95rem;line-height:1.75;">
+                      Il nostro processo produttivo combina tecnologie avanzate con la
+                      tradizione artigianale veneta: ogni pezzo è progettato, costruito e
+                      rifinito interamente nei nostri stabilimenti.
+                    </p>
+                    <div class="mt-4">
+                      <a href="/brand" class="btn btn-primary me-3">Il nostro brand</a>
+                      <a href="/contatti" class="btn btn-secondary">Contattaci</a>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </section>
+
+          <!-- ═══════════════════════════════════════════════════
+               5. STATISTICHE
+               ═══════════════════════════════════════════════════ -->
+          <section class="cf-stats oe_structure" id="stats_counter">
+            <div class="container">
+              <div class="row gy-4">
+
+                <div class="col-6 col-md-3">
+                  <div class="cf-stat">
+                    <div class="cf-stat__number">
+                      20<sup>+</sup>
+                    </div>
+                    <div class="cf-stat__label">Anni di esperienza</div>
+                  </div>
+                </div>
+
+                <div class="col-6 col-md-3">
+                  <div class="cf-stat">
+                    <div class="cf-stat__number">
+                      120<sup>+</sup>
+                    </div>
+                    <div class="cf-stat__label">Rivenditori attivi</div>
+                  </div>
+                </div>
+
+                <div class="col-6 col-md-3">
+                  <div class="cf-stat">
+                    <div class="cf-stat__number">
+                      8.500<sup>+</sup>
+                    </div>
+                    <div class="cf-stat__label">Progetti realizzati</div>
+                  </div>
+                </div>
+
+                <div class="col-6 col-md-3">
+                  <div class="cf-stat">
+                    <div class="cf-stat__number">
+                      15<sup>+</sup>
+                    </div>
+                    <div class="cf-stat__label">Paesi di distribuzione</div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </section>
+
+          <!-- ═══════════════════════════════════════════════════
+               6. RESELLER CTA
+               ═══════════════════════════════════════════════════ -->
+          <section class="cf-reseller-cta oe_structure" id="reseller_cta">
+            <div class="cf-reseller-cta__bg-pattern"/>
+            <div class="cf-reseller-cta__gold-line"/>
+
+            <div class="container">
+              <div class="row align-items-center gy-5">
+
+                <!-- Testo sinistro -->
+                <div class="col-lg-6">
+                  <span class="cf-label">Programma Rivenditori</span>
+                  <h2 class="cf-reseller-cta__title mt-2">
+                    Entra nel network<br/>
+                    dei <em>rivenditori Casafolino.</em>
+                  </h2>
+                  <p class="cf-reseller-cta__text">
+                    Offriamo sconti esclusivi, listini dedicati, materiali di supporto
+                    e un account manager personale. Il tutto gestito direttamente
+                    dal nostro portale digitale.
+                  </p>
+
+                  <ul class="cf-reseller-cta__benefits">
+                    <li>
+                      <i class="fa fa-check-circle"/>
+                      Sconti riservati fino al 40% sul listino pubblico
+                    </li>
+                    <li>
+                      <i class="fa fa-check-circle"/>
+                      Listini aggiornati in tempo reale sul portale B2B
+                    </li>
+                    <li>
+                      <i class="fa fa-check-circle"/>
+                      Campionature e materiali promozionali gratuiti
+                    </li>
+                    <li>
+                      <i class="fa fa-check-circle"/>
+                      Supporto tecnico e formazione prodotto continua
+                    </li>
+                    <li>
+                      <i class="fa fa-check-circle"/>
+                      Account manager dedicato per ogni rivenditore
+                    </li>
+                  </ul>
+
+                  <div class="cf-reseller-cta__actions">
+                    <a href="/rivenditori/registrati" class="btn btn-gold btn-lg">
+                      <i class="fa fa-user-plus me-2"/>Iscriviti al programma
+                    </a>
+                    <a href="/rivenditori" class="btn btn-outline-light btn-lg">
+                      Scopri i vantaggi
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Card destra: sintesi vantaggi -->
+                <div class="col-lg-5 offset-lg-1">
+                  <div class="cf-reseller-cta__card">
+                    <span class="cf-label">Tier di partnership</span>
+
+                    <ul class="mt-3">
+                      <li>
+                        <span>
+                          <i class="fa fa-circle me-1" style="color:#8C8478;font-size:0.6rem;"/>
+                          Silver (0–50K €/anno)
+                        </span>
+                        <strong>–20%</strong>
+                      </li>
+                      <li>
+                        <span>
+                          <i class="fa fa-circle me-1" style="color:#B8943C;font-size:0.6rem;"/>
+                          Gold (50K–150K €/anno)
+                        </span>
+                        <strong>–30%</strong>
+                      </li>
+                      <li>
+                        <span>
+                          <i class="fa fa-circle me-1" style="color:#D4AF6A;font-size:0.6rem;"/>
+                          Platinum (+150K €/anno)
+                        </span>
+                        <strong>–40%</strong>
+                      </li>
+                    </ul>
+
+                    <hr style="border-color:rgba(255,255,255,0.06);margin:1.4rem 0;"/>
+
+                    <p style="font-size:0.82rem;color:rgba(255,255,255,0.5);line-height:1.6;margin:0;">
+                      I tier vengono rivalutati automaticamente ogni trimestre
+                      in base al fatturato. Nessun costo di iscrizione.
+                    </p>
+
+                    <a href="/rivenditori/registrati"
+                       class="btn btn-gold w-100 mt-3"
+                       style="font-size:0.8rem;">
+                      Registrati ora — È gratuito
+                    </a>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </section>
+
+          <!-- ═══════════════════════════════════════════════════
+               7. TESTIMONIANZE
+               ═══════════════════════════════════════════════════ -->
+          <section class="cf-testimonials cf-section oe_structure" id="testimonials">
+            <div class="container">
+
+              <div class="cf-section-title">
+                <span class="cf-label">Cosa dicono i rivenditori</span>
+                <h2>La fiducia è il nostro<br/>miglior prodotto</h2>
+              </div>
+
+              <div class="row gy-4">
+
+                <div class="col-md-4">
+                  <div class="cf-testimonial">
+                    <div class="cf-testimonial__stars">★★★★★</div>
+                    <div class="cf-testimonial__text">
+                      "Da quando lavoriamo con Casafolino le nostre vendite
+                       nel segmento premium sono cresciute del 35%. Qualità
+                       e servizio impeccabili."
+                    </div>
+                    <div class="cf-testimonial__author">
+                      <div class="cf-testimonial__avatar">MR</div>
+                      <div class="cf-testimonial__info">
+                        <strong>Marco Rossi</strong>
+                        <span>Arredamenti Rossi, Milano</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-4">
+                  <div class="cf-testimonial">
+                    <div class="cf-testimonial__stars">★★★★★</div>
+                    <div class="cf-testimonial__text">
+                      "Il portale rivenditori è semplicissimo da usare. In pochi
+                       clic ho i listini aggiornati e lo stato di ogni ordine.
+                       Finalmente un produttore che capisce il digitale."
+                    </div>
+                    <div class="cf-testimonial__author">
+                      <div class="cf-testimonial__avatar">SF</div>
+                      <div class="cf-testimonial__info">
+                        <strong>Sara Ferrari</strong>
+                        <span>Interior Studio Ferrari, Bologna</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-4">
+                  <div class="cf-testimonial">
+                    <div class="cf-testimonial__stars">★★★★★</div>
+                    <div class="cf-testimonial__text">
+                      "Le cucine Casafolino sono il prodotto di punta del nostro
+                       showroom. I clienti le scelgono non solo per il design,
+                       ma per la solidità costruttiva."
+                    </div>
+                    <div class="cf-testimonial__author">
+                      <div class="cf-testimonial__avatar">LP</div>
+                      <div class="cf-testimonial__info">
+                        <strong>Luca Pellegrini</strong>
+                        <span>Pellegrini Arredo, Torino</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+          </section>
+
+          <!-- ═══════════════════════════════════════════════════
+               8. BANNER PARALLAX FINALE
+               ═══════════════════════════════════════════════════ -->
+          <section class="oe_structure" id="parallax_final" style="position:relative;padding:100px 0;background:var(--cf-navy);overflow:hidden;">
+            <!-- Pattern decorativo -->
+            <div style="position:absolute;inset:0;opacity:0.04;background-image:repeating-linear-gradient(45deg,#B8943C 0,#B8943C 1px,transparent 0,transparent 50%);background-size:20px 20px;"/>
+            <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#B8943C,transparent);opacity:0.5;"/>
+            <div style="position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#B8943C,transparent);opacity:0.5;"/>
+
+            <div class="container text-center" style="position:relative;z-index:1;">
+              <span class="cf-label">Inizia oggi</span>
+              <h2 style="font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(1.8rem,4vw,3rem);font-weight:300;color:#fff;margin:0.8rem 0 1.2rem;">
+                Porta Casafolino nel tuo showroom.
+              </h2>
+              <p style="color:rgba(255,255,255,0.6);font-size:1rem;max-width:480px;margin:0 auto 2rem;line-height:1.7;font-weight:300;">
+                Registrazione gratuita. Approvazione in 48 ore lavorative.
+                Accesso immediato al portale B2B e ai listini riservati.
+              </p>
+              <div class="d-flex justify-content-center gap-3 flex-wrap">
+                <a href="/rivenditori/registrati" class="btn btn-gold btn-lg">
+                  Diventa Rivenditore
+                </a>
+                <a href="/shop" class="btn btn-outline-light btn-lg">
+                  Esplora il Catalogo
+                </a>
+              </div>
+            </div>
+          </section>
+
+        </t>
+      </t>
+
+    </field>
+  </record>
+
+</odoo>

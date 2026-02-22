@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 60" fill="none">
+  <!-- Icona: rombo stilizzato (casa schematizzata) -->
+  <g transform="translate(0, 8)">
+    <!-- Rombo esterno -->
+    <polygon points="22,2 42,22 22,42 2,22"
+             fill="none" stroke="#1C2B3A" stroke-width="1.5"/>
+    <!-- Rombo interno (offset) -->
+    <polygon points="22,9 35,22 22,35 9,22"
+             fill="none" stroke="#B8943C" stroke-width="1"/>
+    <!-- Punto centrale -->
+    <circle cx="22" cy="22" r="2" fill="#B8943C"/>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="58" y="36"
+        font-family="'Cormorant Garamond', Georgia, serif"
+        font-size="26"
+        font-weight="400"
+        letter-spacing="4"
+        fill="#1C2B3A">CASA</text>
+  <text x="136" y="36"
+        font-family="'Cormorant Garamond', Georgia, serif"
+        font-size="26"
+        font-weight="600"
+        letter-spacing="4"
+        fill="#B8943C">FOLINO</text>
+
+  <!-- Linea sottile sotto il testo -->
+  <line x1="58" y1="42" x2="276" y2="42"
+        stroke="#E5DDD0" stroke-width="0.8"/>
+
+  <!-- Tagline -->
+  <text x="58" y="53"
+        font-family="'Space Grotesk', Arial, sans-serif"
+        font-size="7.5"
+        font-weight="400"
+        letter-spacing="3"
+        fill="#8C8478">ARTIGIANATO ITALIANO DAL 2004</text>
+</svg>

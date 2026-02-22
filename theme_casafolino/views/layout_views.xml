@@ -1,0 +1,381 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+  <!-- =========================================================
+       HEADER / NAVBAR
+       Sovrascriviamo la navbar Odoo con la navbar Casafolino
+       ========================================================= -->
+
+  <template id="cf_navbar" name="Casafolino Navbar" inherit_id="website.layout"
+            priority="16">
+
+    <!-- Inietta header prima del div#wrapwrap -->
+    <xpath expr="//head" position="inside">
+      <!-- Preconnect Google Fonts -->
+      <link rel="preconnect" href="https://fonts.googleapis.com"/>
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
+    </xpath>
+
+    <!-- Aggiungi classe tema al body -->
+    <xpath expr="//body" position="attributes">
+      <attribute name="class" add="cf-theme" separator=" "/>
+    </xpath>
+
+    <!-- Inserisci header Casafolino PRIMA del contenuto principale -->
+    <xpath expr="//div[@id='wrapwrap']" position="before">
+
+      <header class="cf-header" id="cf-main-header">
+        <div class="cf-header__inner">
+
+          <!-- Logo -->
+          <a t-att-href="website.homepage_url" class="cf-header__logo">
+            <span class="cf-logo-text">
+              Casa<span>folino</span>
+            </span>
+          </a>
+
+          <!-- Nav principale (desktop) -->
+          <nav aria-label="Navigazione principale">
+            <ul class="cf-nav">
+              <li>
+                <a href="/shop">Collezioni</a>
+              </li>
+              <li>
+                <span tabindex="0">Ambienti ▾</span>
+                <div class="cf-nav__dropdown">
+                  <a href="/shop?categ=cucine">Cucine</a>
+                  <a href="/shop?categ=soggiorni">Soggiorni</a>
+                  <a href="/shop?categ=camere">Camere</a>
+                  <a href="/shop?categ=bagni">Bagni</a>
+                  <a href="/shop?categ=ufficio">Ufficio</a>
+                </div>
+              </li>
+              <li>
+                <a href="/brand">Il Brand</a>
+              </li>
+              <li>
+                <a href="/rivenditori">Rivenditori</a>
+              </li>
+              <li>
+                <a href="/contatti">Contatti</a>
+              </li>
+            </ul>
+          </nav>
+
+          <!-- Azioni utente (carrello, account, CTA) -->
+          <div class="cf-header__actions">
+
+            <!-- Search -->
+            <a href="/shop" class="cf-header__icon-btn" aria-label="Cerca">
+              <i class="fa fa-search"/>
+            </a>
+
+            <!-- Account (login/utente) -->
+            <t t-if="not request.env.user._is_public()">
+              <a t-attf-href="/web#action=mail.action_discuss" class="cf-header__icon-btn" aria-label="Account">
+                <i class="fa fa-user-circle-o"/>
+                <!-- Badge rivenditore se applicabile -->
+                <t t-if="request.env.user.has_group('website_reseller_portal.group_reseller')">
+                  <span class="cf-badge position-absolute" style="top:-4px;right:-4px;background:#B8943C;border-radius:50%;width:10px;height:10px;"></span>
+                </t>
+              </a>
+            </t>
+            <t t-else="">
+              <a href="/web/login" class="cf-header__icon-btn" aria-label="Accedi">
+                <i class="fa fa-user-o"/>
+              </a>
+            </t>
+
+            <!-- Carrello -->
+            <a href="/shop/cart" class="cf-header__icon-btn" aria-label="Carrello">
+              <i class="fa fa-shopping-bag"/>
+              <t t-if="website_sale_order and website_sale_order.cart_quantity">
+                <span class="cf-badge"><t t-esc="website_sale_order.cart_quantity"/></span>
+              </t>
+            </a>
+
+            <!-- CTA Rivenditore (visibile solo a utenti non rivenditori) -->
+            <t t-if="request.env.user._is_public() or not request.env.user.has_group('website_reseller_portal.group_reseller')">
+              <a href="/rivenditori/registrati" class="cf-header__cta d-none d-lg-inline-flex">
+                Diventa Rivenditore
+              </a>
+            </t>
+            <t t-else="">
+              <!-- Rivenditore loggato: vai alla dashboard -->
+              <a href="/rivenditori/dashboard" class="cf-header__cta d-none d-lg-inline-flex">
+                <i class="fa fa-th-large me-1"/>Dashboard
+              </a>
+            </t>
+
+            <!-- Hamburger mobile -->
+            <button class="cf-hamburger ms-2" id="cf-hamburger" aria-label="Menu" type="button">
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Mobile Menu -->
+      <div class="cf-mobile-menu" id="cf-mobile-menu" aria-hidden="true">
+        <nav>
+          <a href="/shop">Collezioni</a>
+          <a href="/shop?categ=cucine">Cucine</a>
+          <a href="/shop?categ=soggiorni">Soggiorni</a>
+          <a href="/shop?categ=camere">Camere</a>
+          <a href="/brand">Il Brand</a>
+          <a href="/rivenditori">Rivenditori</a>
+          <a href="/contatti">Contatti</a>
+          <a href="/rivenditori/registrati" style="color: #D4AF6A; margin-top:1rem; display:block;">
+            → Diventa Rivenditore
+          </a>
+        </nav>
+      </div>
+
+    </xpath>
+
+  </template>
+
+  <!-- =========================================================
+       FOOTER
+       Sostituisce il footer di default Odoo
+       ========================================================= -->
+
+  <template id="cf_footer" name="Casafolino Footer" inherit_id="website.layout"
+            priority="16">
+
+    <xpath expr="//footer[@id='footer']" position="replace">
+
+      <footer id="footer" class="cf-footer oe_structure oe_structure_solo" data-oe-model="ir.ui.view">
+
+        <!-- Newsletter strip -->
+        <div class="cf-newsletter">
+          <div class="container">
+            <div class="row align-items-center gy-4">
+              <div class="col-lg-5">
+                <h3>Rimani aggiornato</h3>
+                <p>Novità di prodotto, tendenze e offerte riservate ai professionisti.</p>
+              </div>
+              <div class="col-lg-7">
+                <form class="cf-newsletter__form" action="/newsletter/subscribe" method="post">
+                  <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                  <input type="email" name="email" placeholder="La tua email professionale"
+                         required="required" autocomplete="email"/>
+                  <button type="submit">Iscriviti</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer main -->
+        <div class="cf-footer__main">
+          <div class="container">
+            <div class="row gy-5">
+
+              <!-- Col 1: Brand -->
+              <div class="col-lg-4 col-md-6">
+                <a href="/" class="text-decoration-none">
+                  <span class="cf-logo-text">Casa<span>folino</span></span>
+                </a>
+                <p class="mt-3 mb-3" style="font-size:0.85rem; line-height:1.7;">
+                  Dal 2004, arredi e cucine di qualità artigianale italiana.
+                  Materiali selezionati, design senza tempo, servizio su misura
+                  per i professionisti dell'interior design.
+                </p>
+                <div class="cf-footer__socials">
+                  <a href="#" aria-label="Instagram"><i class="fa fa-instagram"/></a>
+                  <a href="#" aria-label="Facebook"><i class="fa fa-facebook"/></a>
+                  <a href="#" aria-label="LinkedIn"><i class="fa fa-linkedin"/></a>
+                  <a href="#" aria-label="Pinterest"><i class="fa fa-pinterest"/></a>
+                </div>
+              </div>
+
+              <!-- Col 2: Collezioni -->
+              <div class="col-lg-2 col-md-3 col-6">
+                <h6 class="cf-footer__col-title">Collezioni</h6>
+                <ul class="cf-footer__links">
+                  <li><a href="/shop?categ=cucine">Cucine</a></li>
+                  <li><a href="/shop?categ=soggiorni">Soggiorni</a></li>
+                  <li><a href="/shop?categ=camere">Camere</a></li>
+                  <li><a href="/shop?categ=bagni">Bagni</a></li>
+                  <li><a href="/shop?categ=ufficio">Ufficio</a></li>
+                  <li><a href="/shop?categ=outdoor">Outdoor</a></li>
+                </ul>
+              </div>
+
+              <!-- Col 3: Rivenditori -->
+              <div class="col-lg-2 col-md-3 col-6">
+                <h6 class="cf-footer__col-title">Rivenditori</h6>
+                <ul class="cf-footer__links">
+                  <li><a href="/rivenditori">Programma</a></li>
+                  <li><a href="/rivenditori/registrati">Iscriviti</a></li>
+                  <li><a href="/rivenditori/dashboard">Dashboard</a></li>
+                  <li><a href="/rivenditori/catalogo">Catalogo B2B</a></li>
+                  <li><a href="/rivenditori/listini">Listini prezzi</a></li>
+                  <li><a href="/rivenditori/faq">FAQ Rivenditori</a></li>
+                </ul>
+              </div>
+
+              <!-- Col 4: Contatti -->
+              <div class="col-lg-4 col-md-6">
+                <h6 class="cf-footer__col-title">Contatti</h6>
+                <div class="cf-footer__contact-item">
+                  <i class="fa fa-map-marker"/>
+                  <span>Via dell'Artigianato, 12<br/>36100 Vicenza (VI), Italia</span>
+                </div>
+                <div class="cf-footer__contact-item">
+                  <i class="fa fa-phone"/>
+                  <a href="tel:+390444123456" style="color:inherit;">+39 0444 123 456</a>
+                </div>
+                <div class="cf-footer__contact-item">
+                  <i class="fa fa-envelope-o"/>
+                  <a href="mailto:info@casafolino.it" style="color:inherit;">info@casafolino.it</a>
+                </div>
+                <div class="cf-footer__contact-item">
+                  <i class="fa fa-clock-o"/>
+                  <span>Lun–Ven: 08:30–18:00<br/>Sab: 09:00–13:00</span>
+                </div>
+                <!-- Certificazioni -->
+                <div class="mt-3 d-flex gap-2 flex-wrap">
+                  <span style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:3px;padding:0.3rem 0.6rem;font-size:0.7rem;color:rgba(255,255,255,0.45);font-family:'Space Grotesk',sans-serif;letter-spacing:0.06em;">ISO 9001</span>
+                  <span style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:3px;padding:0.3rem 0.6rem;font-size:0.7rem;color:rgba(255,255,255,0.45);font-family:'Space Grotesk',sans-serif;letter-spacing:0.06em;">FSC®</span>
+                  <span style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:3px;padding:0.3rem 0.6rem;font-size:0.7rem;color:rgba(255,255,255,0.45);font-family:'Space Grotesk',sans-serif;letter-spacing:0.06em;">Made in Italy</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer bottom -->
+        <div class="container">
+          <div class="cf-footer__bottom">
+            <p>© <span t-esc="datetime.date.today().year"/> Casafolino S.r.l. — P.IVA 03456789012 — Tutti i diritti riservati</p>
+            <div class="cf-footer__legal-links">
+              <a href="/privacy">Privacy Policy</a>
+              <a href="/cookie">Cookie Policy</a>
+              <a href="/termini">Termini di Servizio</a>
+            </div>
+          </div>
+        </div>
+
+      </footer>
+
+    </xpath>
+
+  </template>
+
+  <!-- =========================================================
+       SCROLL TO TOP + HEADER SCROLL JS
+       ========================================================= -->
+
+  <template id="cf_scripts" name="Casafolino Scripts" inherit_id="website.layout"
+            priority="16">
+
+    <xpath expr="//body" position="inside">
+
+      <!-- Pulsante scroll to top -->
+      <button class="cf-scroll-top" id="cf-scroll-top" aria-label="Torna in cima">
+        <i class="fa fa-angle-up"/>
+      </button>
+
+      <!-- Script header + mobile menu + scroll top -->
+      <script type="text/javascript">
+        (function() {
+          'use strict';
+
+          var header   = document.getElementById('cf-main-header');
+          var hamburger = document.getElementById('cf-hamburger');
+          var mobileMenu = document.getElementById('cf-mobile-menu');
+          var scrollBtn = document.getElementById('cf-scroll-top');
+
+          // Header scrolled class
+          function onScroll() {
+            if (window.scrollY > 60) {
+              header &amp;&amp; header.classList.add('scrolled');
+              scrollBtn &amp;&amp; scrollBtn.classList.add('visible');
+            } else {
+              header &amp;&amp; header.classList.remove('scrolled');
+              scrollBtn &amp;&amp; scrollBtn.classList.remove('visible');
+            }
+          }
+          window.addEventListener('scroll', onScroll, { passive: true });
+          onScroll();
+
+          // Mobile menu toggle
+          if (hamburger &amp;&amp; mobileMenu) {
+            hamburger.addEventListener('click', function() {
+              var isOpen = mobileMenu.classList.toggle('open');
+              mobileMenu.setAttribute('aria-hidden', String(!isOpen));
+              document.body.style.overflow = isOpen ? 'hidden' : '';
+            });
+          }
+
+          // Scroll to top
+          if (scrollBtn) {
+            scrollBtn.addEventListener('click', function() {
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+          }
+
+          // Chiudi mobile menu al resize
+          window.addEventListener('resize', function() {
+            if (window.innerWidth > 991 &amp;&amp; mobileMenu) {
+              mobileMenu.classList.remove('open');
+              document.body.style.overflow = '';
+            }
+          });
+        })();
+      </script>
+
+    </xpath>
+
+  </template>
+
+  <!-- =========================================================
+       SHOP PAGE — override breadcrumb e titolo
+       ========================================================= -->
+
+  <template id="cf_shop_header" name="Casafolino Shop Header"
+            inherit_id="website_sale.shop" priority="16">
+
+    <xpath expr="//div[hasclass('container')][1]" position="before">
+      <div class="cf-hero-mini">
+        <div class="cf-hero-mini__pattern"/>
+        <div class="container text-center">
+          <span class="cf-label">Le nostre collezioni</span>
+          <h1 class="mt-2">Shop</h1>
+          <p class="mt-2" style="color:rgba(255,255,255,0.65);font-size:0.95rem;">
+            Arredi e cucine di design artigianale italiano
+          </p>
+        </div>
+      </div>
+    </xpath>
+
+  </template>
+
+  <!-- =========================================================
+       PRODUCT DETAIL — badge rivenditore
+       ========================================================= -->
+
+  <template id="cf_product_detail_reseller" name="CF Product Reseller Price"
+            inherit_id="website_sale.product" priority="16">
+
+    <xpath expr="//div[@id='product_price']" position="after">
+      <t t-if="request.env.user.has_group('website_reseller_portal.group_reseller')">
+        <div class="cf-reseller-price-box mt-2">
+          <div class="cf-reseller-price-label">
+            <i class="fa fa-star me-1"/>Prezzo Rivenditore
+          </div>
+          <div class="cf-reseller-price-value">
+            Su richiesta — accedi alla dashboard
+          </div>
+        </div>
+      </t>
+    </xpath>
+
+  </template>
+
+</odoo>

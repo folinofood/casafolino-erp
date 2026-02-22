@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" fill="#1C2B3A" rx="4"/>
+  <!-- Rombo stilizzato: marchio Casafolino -->
+  <polygon points="16,3 29,16 16,29 3,16"
+           fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1.5"/>
+  <polygon points="16,8 24,16 16,24 8,16"
+           fill="none" stroke="#B8943C" stroke-width="1"/>
+  <circle cx="16" cy="16" r="2" fill="#B8943C"/>
+</svg>

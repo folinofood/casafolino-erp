@@ -1,0 +1,371 @@
+// =============================================================================
+// CASAFOLINO THEME — Snippet Styles (Odoo 18 Website Builder)
+// =============================================================================
+
+// ── Snippet: CF Hero Banner ───────────────────────────────────────────────────
+.s_cf_hero_banner {
+  position: relative;
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  background: var(--cf-dark, #111820);
+  overflow: hidden;
+
+  .s_cf_hero_banner__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      135deg,
+      rgba(17, 24, 32, 0.80) 0%,
+      rgba(28, 43, 58, 0.50) 100%
+    );
+    z-index: 1;
+  }
+
+  .container { position: relative; z-index: 2; }
+
+  .s_cf_hero_banner__eyebrow {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--cf-gold, #B8943C);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+
+    &::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 1.5px;
+      background: currentColor;
+    }
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+    font-weight: 300;
+    color: #fff;
+    line-height: 1.05;
+    margin-bottom: 1.4rem;
+  }
+
+  .s_cf_hero_banner__subtitle {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.72);
+    max-width: 520px;
+    line-height: 1.7;
+    font-weight: 300;
+    margin-bottom: 2.2rem;
+  }
+
+  .s_cf_hero_banner__actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+}
+
+// ── Snippet: CF Collection Grid ───────────────────────────────────────────────
+.s_cf_collections {
+  padding: 96px 0;
+
+  .s_cf_collections__header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+  }
+
+  .s_cf_collections__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+
+    @media (max-width: 991px) { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 576px) { grid-template-columns: 1fr; }
+
+    // Prima card: più alta (span 2 righe su desktop)
+    > a:first-child {
+      @media (min-width: 992px) {
+        grid-row: span 2;
+        .cf-collection-card__img-wrap { aspect-ratio: 3/4.2; }
+      }
+    }
+  }
+}
+
+// ── Snippet: CF Stats Row ─────────────────────────────────────────────────────
+.s_cf_stats_row {
+  background: var(--cf-navy, #1C2B3A);
+  padding: 4.5rem 0;
+
+  .s_cf_stats_row__item {
+    text-align: center;
+    padding: 1.2rem;
+
+    .s_cf_stats_row__number {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      font-weight: 300;
+      color: var(--cf-gold, #B8943C);
+      line-height: 1;
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 0.1em;
+
+      .sup { font-size: 0.5em; color: var(--cf-gold-lt, #D4AF6A); }
+    }
+
+    .s_cf_stats_row__label {
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-top: 0.4rem;
+    }
+  }
+
+  .row > div + div .s_cf_stats_row__item {
+    border-left: 1px solid rgba(255,255,255,0.08);
+    @media (max-width: 767px) { border-left: none; border-top: 1px solid rgba(255,255,255,0.08); }
+  }
+}
+
+// ── Snippet: CF Feature Columns ───────────────────────────────────────────────
+.s_cf_features {
+  padding: 96px 0;
+  background: var(--cf-cream, #F5F0E8);
+
+  .s_cf_feature_item {
+    padding: 2rem 1.5rem;
+    text-align: center;
+
+    &__icon-wrap {
+      width: 68px;
+      height: 68px;
+      border: 1.5px solid var(--cf-gold, #B8943C);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.4rem;
+      color: var(--cf-gold, #B8943C);
+      font-size: 1.4rem;
+      transition: all 0.28s ease;
+    }
+
+    &:hover .s_cf_feature_item__icon-wrap {
+      background: var(--cf-gold, #B8943C);
+      color: #fff;
+    }
+
+    h4 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 500;
+      color: var(--cf-navy, #1C2B3A);
+      margin-bottom: 0.7rem;
+    }
+
+    p {
+      font-size: 0.88rem;
+      color: var(--cf-stone, #8C8478);
+      line-height: 1.65;
+      margin: 0;
+    }
+  }
+}
+
+// ── Snippet: CF Text + Image ──────────────────────────────────────────────────
+.s_cf_text_image {
+  padding: 96px 0;
+
+  &.s_cf_text_image--reversed .row { flex-direction: row-reverse; }
+  &.s_cf_text_image--cream { background: var(--cf-cream, #F5F0E8); }
+
+  .s_cf_text_image__media {
+    position: relative;
+
+    img {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+      border-radius: 3px;
+    }
+
+    .s_cf_text_image__frame {
+      position: absolute;
+      bottom: -16px;
+      right: -16px;
+      width: 120px;
+      height: 120px;
+      border: 2px solid var(--cf-gold, #B8943C);
+      border-radius: 3px;
+      opacity: 0.35;
+      pointer-events: none;
+
+      @media (max-width: 768px) { display: none; }
+    }
+  }
+
+  .s_cf_text_image__content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 2rem 0 3rem;
+
+    @media (max-width: 991px) { padding: 2.5rem 0 0; }
+
+    blockquote {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.35rem;
+      font-style: italic;
+      color: var(--cf-navy, #1C2B3A);
+      border-left: 3px solid var(--cf-gold, #B8943C);
+      padding-left: 1.2rem;
+      margin: 1.2rem 0;
+      line-height: 1.45;
+    }
+  }
+}
+
+// ── Snippet: CF Reseller CTA ──────────────────────────────────────────────────
+.s_cf_reseller_cta {
+  position: relative;
+  background: var(--cf-dark, #111820);
+  padding: 120px 0;
+  overflow: hidden;
+
+  .s_cf_reseller_cta__pattern {
+    position: absolute;
+    inset: 0;
+    opacity: 0.04;
+    background-image:
+      linear-gradient(var(--cf-gold, #B8943C) 1px, transparent 1px),
+      linear-gradient(90deg, var(--cf-gold, #B8943C) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .s_cf_reseller_cta__top-line {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--cf-gold, #B8943C), transparent);
+    opacity: 0.6;
+  }
+
+  .container { position: relative; z-index: 1; }
+
+  h2 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(1.9rem, 4vw, 3rem);
+    font-weight: 300;
+    color: #fff;
+    em { color: var(--cf-gold-lt, #D4AF6A); font-style: italic; }
+  }
+
+  p { color: rgba(255,255,255,0.65); font-size: 1rem; line-height: 1.7; font-weight: 300; }
+}
+
+// ── Snippet: CF Testimonials ──────────────────────────────────────────────────
+.s_cf_testimonials {
+  padding: 96px 0;
+  background: var(--cf-cream, #F5F0E8);
+
+  .s_cf_testimonial_card {
+    background: #fff;
+    border-radius: 3px;
+    padding: 2rem;
+    box-shadow: 0 4px 32px rgba(28, 43, 58, 0.08);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+
+    .stars {
+      color: var(--cf-gold, #B8943C);
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      margin-bottom: 0.9rem;
+    }
+
+    blockquote {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--cf-navy, #1C2B3A);
+      line-height: 1.55;
+      flex-grow: 1;
+      margin-bottom: 1.4rem;
+      padding: 0;
+      border: none;
+    }
+
+    .cf-author {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+
+      .cf-author__initials {
+        width: 38px;
+        height: 38px;
+        background: var(--cf-navy, #1C2B3A);
+        color: var(--cf-gold, #B8943C);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: 1rem;
+        font-weight: 500;
+        flex-shrink: 0;
+      }
+
+      strong { display: block; font-size: 0.85rem; color: var(--cf-navy, #1C2B3A); }
+      span   { font-size: 0.75rem; color: var(--cf-stone, #8C8478); }
+    }
+  }
+}
+
+// ── Snippet: CF Parallax Divider ──────────────────────────────────────────────
+.s_cf_parallax_divider {
+  position: relative;
+  height: 380px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cf-navy, #1C2B3A);
+
+  .s_cf_parallax_divider__bg {
+    position: absolute;
+    inset: -60px;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(17, 24, 32, 0.6);
+    }
+  }
+
+  .s_cf_parallax_divider__content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 2rem;
+
+    h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 300;
+      font-style: italic;
+      color: #fff;
+      margin-bottom: 1.2rem;
+    }
+  }
+}

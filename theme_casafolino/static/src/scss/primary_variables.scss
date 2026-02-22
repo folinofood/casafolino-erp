@@ -1,0 +1,105 @@
+// =============================================================================
+// CASAFOLINO THEME — Primary Variables (Odoo 18)
+// Caricato PRIMA di Bootstrap per sovrascrivere le variabili core
+// =============================================================================
+
+// ── Google Fonts ──────────────────────────────────────────────────────────────
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600&display=swap');
+
+// ── Palette Casafolino ────────────────────────────────────────────────────────
+$cf-navy:      #1C2B3A;   // Navy profondo — header, testi primari
+$cf-gold:      #B8943C;   // Oro antico — accento premium
+$cf-gold-lt:   #D4AF6A;   // Oro chiaro — hover, sfumature
+$cf-cream:     #F5F0E8;   // Crema calda — sfondi sezioni alternate
+$cf-stone:     #8C8478;   // Pietra — testi secondari
+$cf-dark:      #111820;   // Quasi nero — footer, elementi scuri
+$cf-warm-white:#FFFEF9;   // Bianco caldo — sfondo principale
+$cf-border:    #E5DDD0;   // Bordo caldo
+
+// ── Override Bootstrap 5 ─────────────────────────────────────────────────────
+$primary:         $cf-navy;
+$secondary:       $cf-gold;
+$dark:            $cf-dark;
+$light:           $cf-cream;
+$body-color:      #2C2822;
+$body-bg:         $cf-warm-white;
+
+// Link
+$link-color:           $cf-navy;
+$link-hover-color:     $cf-gold;
+$link-decoration:      none;
+$link-hover-decoration: underline;
+
+// Typography
+$font-family-base:    'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+$font-family-sans-serif: $font-family-base;
+$headings-font-family: 'Cormorant Garamond', 'Georgia', serif;
+$headings-font-weight: 500;
+$headings-color:       $cf-navy;
+$headings-line-height: 1.15;
+
+$font-size-base:  1rem;       // 16px
+$line-height-base: 1.65;
+
+$h1-font-size: clamp(2.2rem, 5vw, 3.5rem);
+$h2-font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+$h3-font-size: clamp(1.3rem, 2.5vw, 1.9rem);
+$h4-font-size: 1.4rem;
+$h5-font-size: 1.15rem;
+$h6-font-size: 0.95rem;
+
+$display-font-family: $headings-font-family;
+$display-font-weight: 300;
+
+// Border radius
+$border-radius:    4px;
+$border-radius-sm: 2px;
+$border-radius-lg: 8px;
+$border-radius-xl: 12px;
+
+// Buttons
+$btn-font-family:    'Space Grotesk', 'Inter', sans-serif;
+$btn-font-weight:    500;
+$btn-font-size:      0.85rem;
+$btn-padding-y:      0.7rem;
+$btn-padding-x:      1.8rem;
+$btn-border-radius:  2px;
+$btn-letter-spacing: 0.08em;
+
+$btn-padding-y-lg:   0.9rem;
+$btn-padding-x-lg:   2.4rem;
+$btn-font-size-lg:   0.9rem;
+
+// Navbar (usato da Odoo per le variabili di default navbar)
+$navbar-padding-y:          0;
+$navbar-dark-color:         rgba(255, 255, 255, 0.9);
+$navbar-dark-hover-color:   $cf-gold-lt;
+$navbar-dark-active-color:  $cf-gold;
+
+// Cards
+$card-border-color:   $cf-border;
+$card-border-radius:  $border-radius;
+$card-box-shadow:     0 2px 20px rgba(28, 43, 58, 0.06);
+
+// Input / Form
+$input-border-color:       $cf-border;
+$input-focus-border-color: $cf-gold;
+$input-focus-box-shadow:   0 0 0 3px rgba(184, 148, 60, 0.15);
+$input-border-radius:      $border-radius;
+$input-padding-y:          0.6rem;
+$input-padding-x:          0.9rem;
+
+// Transitions
+$transition-base: all 0.25s ease;
+
+// ── Odoo-specific theme overrides ─────────────────────────────────────────────
+// Questi sovrascrivono le variabili Odoo per il website builder
+$o-theme-navbar-color:            rgba(255,255,255,0.92);
+$o-theme-navbar-background-color: $cf-navy;
+
+// Palette Odoo (usata nel website builder per i colori del tema)
+$o-color-1: $cf-navy;
+$o-color-2: $cf-gold;
+$o-color-3: $cf-cream;
+$o-color-4: $cf-stone;
+$o-color-5: $cf-dark;

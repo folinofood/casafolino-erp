@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+  <!-- =========================================================
+       SNIPPET CASAFOLINO — Aggiunge blocchi personalizzati
+       al Website Builder di Odoo 18
+       ========================================================= -->
+
+  <template id="cf_snippets" name="Casafolino Snippets"
+            inherit_id="website.snippets" priority="16">
+
+    <!-- Aggiungi categoria "Casafolino" nella sidebar dello snippets panel -->
+    <xpath expr="//div[@id='snippet_structure']" position="before">
+
+      <div id="snippet_cf_custom" class="o_panel">
+
+        <div class="o_panel_header">
+          <i class="fa fa-diamond me-2"/>Casafolino
+        </div>
+
+        <div class="o_panel_body">
+
+          <!-- CF Hero Banner -->
+          <div class="oe_snippet" data-module-id="theme_casafolino">
+            <div class="oe_snippet_thumbnail">
+              <div class="oe_snippet_thumbnail_img"
+                   style="background:linear-gradient(135deg,#1C2B3A 0%,#0d1520 100%);display:flex;align-items:center;justify-content:center;height:100%;">
+                <span style="font-family:'Cormorant Garamond',Georgia,serif;font-size:0.9rem;color:#B8943C;letter-spacing:0.1em;">HERO</span>
+              </div>
+              <span class="oe_snippet_thumbnail_title">CF Hero Banner</span>
+            </div>
+            <section class="s_cf_hero_banner oe_snippet_body o_not_editable"
+                     style="min-height:80vh;background:linear-gradient(135deg,#1C2B3A 0%,#111820 100%);display:flex;align-items:center;position:relative;overflow:hidden;">
+              <div class="s_cf_hero_banner__overlay"/>
+              <div class="container" style="position:relative;z-index:2;">
+                <div class="s_cf_hero_banner__eyebrow">Design Italiano</div>
+                <h1 style="font-family:'Cormorant Garamond',Georgia,serif;font-size:3rem;font-weight:300;color:#fff;line-height:1.05;margin-bottom:1rem;">
+                  Il titolo principale<br/><em style="color:#D4AF6A;">del tuo hero.</em>
+                </h1>
+                <p class="s_cf_hero_banner__subtitle">
+                  La descrizione breve e coinvolgente del tuo brand o della sezione.
+                </p>
+                <div class="s_cf_hero_banner__actions">
+                  <a href="/shop" class="btn btn-gold btn-lg">Call to Action</a>
+                  <a href="#" class="btn btn-outline-light btn-lg">Secondario</a>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- CF Collection Grid -->
+          <div class="oe_snippet" data-module-id="theme_casafolino">
+            <div class="oe_snippet_thumbnail">
+              <div class="oe_snippet_thumbnail_img"
+                   style="background:#F5F0E8;display:flex;align-items:center;justify-content:center;height:100%;gap:4px;">
+                <div style="flex:1;height:60px;background:#1C2B3A;border-radius:2px;"/>
+                <div style="width:40%;display:flex;flex-direction:column;gap:4px;">
+                  <div style="height:26px;background:#2a3d52;border-radius:2px;"/>
+                  <div style="height:26px;background:#3a4d62;border-radius:2px;"/>
+                </div>
+              </div>
+              <span class="oe_snippet_thumbnail_title">CF Griglia Collezioni</span>
+            </div>
+            <section class="s_cf_collections oe_snippet_body o_not_editable" style="padding:64px 0;background:#FFFEF9;">
+              <div class="container">
+                <div class="text-center mb-4">
+                  <span class="cf-label">Le nostre collezioni</span>
+                  <h2 style="font-family:'Cormorant Garamond',Georgia,serif;font-size:2rem;font-weight:500;color:#1C2B3A;margin-top:0.5rem;">
+                    Ambienti per ogni spazio
+                  </h2>
+                </div>
+                <div class="row g-3">
+                  <div class="col-6">
+                    <a href="/shop" class="cf-collection-card d-block">
+                      <div class="cf-collection-card__img-wrap" style="aspect-ratio:4/5;">
+                        <div style="width:100%;height:100%;background:linear-gradient(160deg,#1C2B3A,#0d1520);"/>
+                      </div>
+                      <div class="cf-collection-card__overlay"/>
+                      <div class="cf-collection-card__content">
+                        <div class="cf-collection-card__label">Collezione</div>
+                        <div class="cf-collection-card__title">Categoria 1</div>
+                      </div>
+                    </a>
+                  </div>
+                  <div class="col-6">
+                    <a href="/shop" class="cf-collection-card d-block">
+                      <div class="cf-collection-card__img-wrap" style="aspect-ratio:4/5;">
+                        <div style="width:100%;height:100%;background:linear-gradient(160deg,#2a3d52,#1e3040);"/>
+                      </div>
+                      <div class="cf-collection-card__overlay"/>
+                      <div class="cf-collection-card__content">
+                        <div class="cf-collection-card__label">Collezione</div>
+                        <div class="cf-collection-card__title">Categoria 2</div>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- CF Stats Row -->
+          <div class="oe_snippet" data-module-id="theme_casafolino">
+            <div class="oe_snippet_thumbnail">
+              <div class="oe_snippet_thumbnail_img"
+                   style="background:#1C2B3A;display:flex;align-items:center;justify-content:center;gap:8px;height:100%;padding:8px;">
+                <div style="text-align:center;">
+                  <div style="font-family:Georgia,serif;font-size:1.4rem;color:#B8943C;">20+</div>
+                  <div style="font-size:0.4rem;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.1em;">Anni</div>
+                </div>
+                <div style="text-align:center;">
+                  <div style="font-family:Georgia,serif;font-size:1.4rem;color:#B8943C;">120+</div>
+                  <div style="font-size:0.4rem;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.1em;">Rivenditori</div>
+                </div>
+              </div>
+              <span class="oe_snippet_thumbnail_title">CF Statistiche</span>
+            </div>
+            <section class="s_cf_stats_row oe_snippet_body o_not_editable"
+                     style="background:#1C2B3A;padding:3.5rem 0;">
+              <div class="container">
+                <div class="row gy-4 text-center">
+                  <div class="col-6 col-md-3">
+                    <div style="font-family:'Cormorant Garamond',Georgia,serif;font-size:2.5rem;color:#B8943C;">20+</div>
+                    <div style="font-family:'Space Grotesk',sans-serif;font-size:0.65rem;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.15em;margin-top:0.3rem;">Anni</div>
+                  </div>
+                  <div class="col-6 col-md-3" style="border-left:1px solid rgba(255,255,255,0.08);">
+                    <div style="font-family:'Cormorant Garamond',Georgia,serif;font-size:2.5rem;color:#B8943C;">120+</div>
+                    <div style="font-family:'Space Grotesk',sans-serif;font-size:0.65rem;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.15em;margin-top:0.3rem;">Rivenditori</div>
+                  </div>
+                  <div class="col-6 col-md-3" style="border-left:1px solid rgba(255,255,255,0.08);">
+                    <div style="font-family:'Cormorant Garamond',Georgia,serif;font-size:2.5rem;color:#B8943C;">8.500+</div>
+                    <div style="font-family:'Space Grotesk',sans-serif;font-size:0.65rem;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.15em;margin-top:0.3rem;">Progetti</div>
+                  </div>
+                  <div class="col-6 col-md-3" style="border-left:1px solid rgba(255,255,255,0.08);">
+                    <div style="font-family:'Cormorant Garamond',Georgia,serif;font-size:2.5rem;color:#B8943C;">15+</div>
+                    <div style="font-family:'Space Grotesk',sans-serif;font-size:0.65rem;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.15em;margin-top:0.3rem;">Paesi</div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- CF Reseller CTA -->
+          <div class="oe_snippet" data-module-id="theme_casafolino">
+            <div class="oe_snippet_thumbnail">
+              <div class="oe_snippet_thumbnail_img"
+                   style="background:#111820;display:flex;align-items:center;justify-content:center;height:100%;flex-direction:column;padding:8px;">
+                <div style="font-family:Georgia,serif;font-size:0.8rem;font-style:italic;color:#fff;text-align:center;">Programma<br/>Rivenditori</div>
+                <div style="margin-top:6px;background:#B8943C;color:#fff;font-size:0.45rem;padding:3px 8px;border-radius:1px;font-family:sans-serif;letter-spacing:0.1em;text-transform:uppercase;">Iscriviti</div>
+              </div>
+              <span class="oe_snippet_thumbnail_title">CF CTA Rivenditori</span>
+            </div>
+            <section class="s_cf_reseller_cta oe_snippet_body o_not_editable"
+                     style="background:#111820;padding:80px 0;position:relative;overflow:hidden;">
+              <div class="s_cf_reseller_cta__top-line"/>
+              <div class="container" style="position:relative;z-index:1;">
+                <div class="row">
+                  <div class="col-lg-8">
+                    <span class="cf-label">Programma Rivenditori</span>
+                    <h2 style="font-family:'Cormorant Garamond',Georgia,serif;font-size:2.2rem;font-weight:300;color:#fff;margin:0.8rem 0 1rem;">
+                      Entra nel network dei <em style="color:#D4AF6A;">rivenditori.</em>
+                    </h2>
+                    <p style="color:rgba(255,255,255,0.6);font-size:0.95rem;line-height:1.7;margin-bottom:1.8rem;font-weight:300;">
+                      Sconti esclusivi, listini dedicati, account manager personale.
+                    </p>
+                    <a href="/rivenditori/registrati" class="btn btn-gold btn-lg">
+                      Iscriviti al programma
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- CF Text + Image -->
+          <div class="oe_snippet" data-module-id="theme_casafolino">
+            <div class="oe_snippet_thumbnail">
+              <div class="oe_snippet_thumbnail_img"
+                   style="background:#F5F0E8;display:flex;align-items:stretch;height:100%;gap:6px;padding:6px;">
+                <div style="flex:1;background:#D4C8B8;border-radius:2px;"/>
+                <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:4px;">
+                  <div style="height:4px;width:20px;background:#B8943C;border-radius:1px;"/>
+                  <div style="height:3px;background:rgba(28,43,58,0.2);border-radius:1px;"/>
+                  <div style="height:3px;background:rgba(28,43,58,0.15);border-radius:1px;width:80%;"/>
+                  <div style="height:3px;background:rgba(28,43,58,0.1);border-radius:1px;width:60%;"/>
+                </div>
+              </div>
+              <span class="oe_snippet_thumbnail_title">CF Testo + Immagine</span>
+            </div>
+            <section class="s_cf_text_image oe_snippet_body o_not_editable"
+                     style="padding:64px 0;background:#F5F0E8;">
+              <div class="container">
+                <div class="row align-items-center gy-4">
+                  <div class="col-md-6">
+                    <div style="width:100%;height:280px;background:linear-gradient(135deg,#E5DDD0,#D4C8B8);border-radius:3px;"/>
+                  </div>
+                  <div class="col-md-6" style="padding-left:2.5rem;">
+                    <span class="cf-label">Il brand</span>
+                    <h2 style="font-family:'Cormorant Garamond',Georgia,serif;font-size:2rem;color:#1C2B3A;margin:0.6rem 0 1rem;">Titolo della sezione</h2>
+                    <hr class="cf-divider cf-divider-left"/>
+                    <p style="color:#5a5550;font-size:0.9rem;line-height:1.7;margin-top:1rem;">
+                      Descrivi il tuo brand, i tuoi valori o una caratteristica del prodotto in modo coinvolgente.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- CF Testimonials -->
+          <div class="oe_snippet" data-module-id="theme_casafolino">
+            <div class="oe_snippet_thumbnail">
+              <div class="oe_snippet_thumbnail_img"
+                   style="background:#F5F0E8;display:flex;align-items:center;justify-content:center;gap:4px;height:100%;padding:6px;">
+                <div style="flex:1;background:#fff;border-radius:2px;padding:6px;box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+                  <div style="color:#B8943C;font-size:0.5rem;">★★★★★</div>
+                  <div style="font-family:Georgia,serif;font-style:italic;font-size:0.45rem;color:#1C2B3A;margin:3px 0;">"Ottimo prodotto..."</div>
+                  <div style="font-size:0.35rem;color:#8C8478;">Mario R. — Milano</div>
+                </div>
+              </div>
+              <span class="oe_snippet_thumbnail_title">CF Testimonianze</span>
+            </div>
+            <section class="s_cf_testimonials oe_snippet_body o_not_editable"
+                     style="padding:64px 0;background:#F5F0E8;">
+              <div class="container">
+                <div class="text-center mb-4">
+                  <span class="cf-label">Testimonianze</span>
+                  <h2 style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.8rem;color:#1C2B3A;margin-top:0.5rem;">
+                    Cosa dicono i nostri clienti
+                  </h2>
+                </div>
+                <div class="row gy-4">
+                  <div class="col-md-4">
+                    <div class="s_cf_testimonial_card">
+                      <div class="stars">★★★★★</div>
+                      <blockquote>"Testo della testimonianza del rivenditore o cliente finale."</blockquote>
+                      <div class="cf-author">
+                        <div class="cf-author__initials">AB</div>
+                        <div>
+                          <strong>Nome Cognome</strong>
+                          <span>Azienda, Città</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-4">
+                    <div class="s_cf_testimonial_card">
+                      <div class="stars">★★★★★</div>
+                      <blockquote>"Altra testimonianza che evidenzia un vantaggio specifico del prodotto."</blockquote>
+                      <div class="cf-author">
+                        <div class="cf-author__initials">CD</div>
+                        <div>
+                          <strong>Nome Cognome</strong>
+                          <span>Azienda, Città</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-4">
+                    <div class="s_cf_testimonial_card">
+                      <div class="stars">★★★★★</div>
+                      <blockquote>"Terza testimonianza di un cliente soddisfatto del servizio."</blockquote>
+                      <div class="cf-author">
+                        <div class="cf-author__initials">EF</div>
+                        <div>
+                          <strong>Nome Cognome</strong>
+                          <span>Azienda, Città</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+        </div><!-- /o_panel_body -->
+      </div><!-- /o_panel -->
+
+    </xpath>
+  </template>
+
+</odoo>

@@ -1,0 +1,1610 @@
+// =============================================================================
+// CASAFOLINO THEME — Main Stylesheet (Odoo 18)
+// =============================================================================
+
+// ── CSS Custom Properties (runtime, non compilate) ────────────────────────────
+:root {
+  --cf-navy:      #1C2B3A;
+  --cf-gold:      #B8943C;
+  --cf-gold-lt:   #D4AF6A;
+  --cf-cream:     #F5F0E8;
+  --cf-stone:     #8C8478;
+  --cf-dark:      #111820;
+  --cf-warm-wh:   #FFFEF9;
+  --cf-border:    #E5DDD0;
+  --cf-shadow:    0 4px 32px rgba(28, 43, 58, 0.10);
+  --cf-shadow-lg: 0 12px 60px rgba(28, 43, 58, 0.16);
+  --cf-transition: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+  --cf-header-h:  80px;
+  --cf-section-py: 96px;
+}
+
+// ── Reset / Base ──────────────────────────────────────────────────────────────
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: var(--cf-warm-wh);
+  color: #2C2822;
+  -webkit-font-smoothing: antialiased;
+}
+
+// Titoli con font serif
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6,
+.display-1, .display-2, .display-3, .display-4 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: var(--cf-navy);
+}
+
+p { line-height: 1.7; }
+
+a {
+  color: var(--cf-navy);
+  text-decoration: none;
+  transition: color var(--cf-transition);
+  &:hover { color: var(--cf-gold); }
+}
+
+img { max-width: 100%; height: auto; }
+
+// Label / eyebrow text style
+.cf-label {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cf-gold);
+}
+
+// ── Utility classes ───────────────────────────────────────────────────────────
+.cf-divider {
+  width: 48px;
+  height: 2px;
+  background: var(--cf-gold);
+  border: none;
+  margin: 1.2rem auto;
+}
+
+.cf-divider-left { margin-left: 0; }
+
+.bg-cf-cream  { background-color: var(--cf-cream) !important; }
+.bg-cf-navy   { background-color: var(--cf-navy) !important; }
+.bg-cf-dark   { background-color: var(--cf-dark) !important; }
+.text-cf-gold { color: var(--cf-gold) !important; }
+.text-cf-stone{ color: var(--cf-stone) !important; }
+
+// ── Buttons ───────────────────────────────────────────────────────────────────
+.btn {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  padding: 0.72rem 2rem;
+  transition: all var(--cf-transition);
+  border-width: 1.5px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background-color: var(--cf-navy);
+  border-color: var(--cf-navy);
+  color: #fff;
+  &:hover, &:focus {
+    background-color: var(--cf-gold);
+    border-color: var(--cf-gold);
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(184, 148, 60, 0.35);
+    transform: translateY(-1px);
+  }
+  &:active { transform: translateY(0); }
+}
+
+.btn-secondary {
+  background-color: transparent;
+  border-color: var(--cf-gold);
+  color: var(--cf-gold);
+  &:hover, &:focus {
+    background-color: var(--cf-gold);
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(184, 148, 60, 0.3);
+    transform: translateY(-1px);
+  }
+}
+
+.btn-outline-light {
+  border-color: rgba(255,255,255,0.6);
+  color: #fff;
+  &:hover {
+    background-color: rgba(255,255,255,0.12);
+    border-color: #fff;
+    color: #fff;
+  }
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, var(--cf-gold) 0%, var(--cf-gold-lt) 100%);
+  border-color: transparent;
+  color: #fff;
+  font-weight: 600;
+  &:hover {
+    background: linear-gradient(135deg, #9a7a2e 0%, var(--cf-gold) 100%);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(184, 148, 60, 0.4);
+  }
+}
+
+.btn-lg { padding: 0.9rem 2.6rem; font-size: 0.88rem; }
+.btn-sm { padding: 0.5rem 1.2rem; font-size: 0.75rem; }
+
+// ── ========================================================================= //
+// ── HEADER / NAVBAR                                                            //
+// ── ========================================================================= //
+#top.o_main_navbar,
+.o_main_navbar,
+.navbar.navbar-expand-lg {
+  display: none !important; // Nascondiamo la navbar Odoo di default
+}
+
+// Header personalizzato Casafolino
+.cf-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1030;
+  height: var(--cf-header-h);
+  background-color: var(--cf-navy);
+  transition: background-color var(--cf-transition), box-shadow var(--cf-transition);
+
+  &.scrolled {
+    background-color: rgba(28, 43, 58, 0.97);
+    box-shadow: 0 2px 24px rgba(17, 24, 32, 0.4);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+}
+
+.cf-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  padding: 0 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+
+  @media (max-width: 991px) {
+    padding: 0 1.25rem;
+  }
+}
+
+// Logo
+.cf-header__logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+
+  img, svg {
+    height: 44px;
+    width: auto;
+    transition: opacity var(--cf-transition);
+  }
+
+  .cf-logo-text {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    color: #fff;
+    text-transform: uppercase;
+    line-height: 1;
+
+    span {
+      color: var(--cf-gold);
+      font-weight: 600;
+    }
+  }
+
+  &:hover img { opacity: 0.85; }
+}
+
+// Nav links
+.cf-nav {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 0;
+
+  @media (max-width: 991px) { display: none; }
+
+  > li > a,
+  > li > span {
+    display: flex;
+    align-items: center;
+    height: var(--cf-header-h);
+    padding: 0 1.1rem;
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.88);
+    border-bottom: 2px solid transparent;
+    transition: all var(--cf-transition);
+    cursor: pointer;
+
+    &:hover, &.active {
+      color: #fff;
+      border-bottom-color: var(--cf-gold);
+    }
+  }
+
+  // Dropdown
+  > li {
+    position: relative;
+
+    &:hover > .cf-nav__dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+  }
+}
+
+.cf-nav__dropdown {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(-8px);
+  min-width: 220px;
+  background: var(--cf-navy);
+  border-top: 2px solid var(--cf-gold);
+  box-shadow: 0 16px 48px rgba(17, 24, 32, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transition: all var(--cf-transition);
+  z-index: 100;
+  padding: 0.5rem 0;
+
+  a {
+    display: block;
+    padding: 0.6rem 1.4rem;
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.8);
+    transition: all var(--cf-transition);
+
+    &:hover {
+      color: var(--cf-gold);
+      padding-left: 1.8rem;
+      background: rgba(255,255,255,0.04);
+    }
+  }
+}
+
+// Header right — azioni utente
+.cf-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  .cf-header__icon-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 2px;
+    color: rgba(255,255,255,0.8);
+    transition: all var(--cf-transition);
+    position: relative;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+
+    &:hover {
+      color: #fff;
+      background: rgba(255,255,255,0.08);
+    }
+
+    i { font-size: 1.05rem; }
+
+    // Badge carrello
+    .cf-badge {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 16px;
+      height: 16px;
+      background: var(--cf-gold);
+      color: #fff;
+      border-radius: 50%;
+      font-size: 0.62rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Inter', sans-serif;
+    }
+  }
+
+  .cf-header__cta {
+    margin-left: 0.5rem;
+    font-size: 0.75rem;
+    padding: 0.5rem 1.2rem;
+    background: var(--cf-gold);
+    border-color: var(--cf-gold);
+    color: #fff;
+    border-radius: 2px;
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: all var(--cf-transition);
+
+    &:hover {
+      background: var(--cf-gold-lt);
+      border-color: var(--cf-gold-lt);
+      transform: translateY(-1px);
+    }
+  }
+}
+
+// Hamburger mobile
+.cf-hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  width: 28px;
+  cursor: pointer;
+  padding: 4px;
+  background: transparent;
+  border: none;
+
+  @media (max-width: 991px) { display: flex; }
+
+  span {
+    display: block;
+    height: 1.5px;
+    background: rgba(255,255,255,0.85);
+    border-radius: 1px;
+    transition: all var(--cf-transition);
+
+    &:nth-child(2) { width: 70%; }
+  }
+}
+
+// Mobile menu
+.cf-mobile-menu {
+  position: fixed;
+  top: var(--cf-header-h);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--cf-dark);
+  z-index: 1029;
+  transform: translateX(-100%);
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow-y: auto;
+  padding: 2rem 1.5rem;
+
+  &.open { transform: translateX(0); }
+
+  nav a {
+    display: block;
+    padding: 0.9rem 0;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: rgba(255,255,255,0.85);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    transition: color var(--cf-transition);
+
+    &:hover { color: var(--cf-gold); }
+  }
+}
+
+// Body offset per header fixed
+body { padding-top: var(--cf-header-h); }
+
+// ── ========================================================================= //
+// ── HERO SECTIONS                                                              //
+// ── ========================================================================= //
+.cf-hero {
+  position: relative;
+  min-height: calc(100vh - var(--cf-header-h));
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background-color: var(--cf-dark);
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    transition: transform 0.1s linear;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(17, 24, 32, 0.78) 0%,
+        rgba(28, 43, 58, 0.55) 50%,
+        rgba(17, 24, 32, 0.40) 100%
+      );
+    }
+  }
+
+  &__content {
+    position: relative;
+    z-index: 2;
+    max-width: 780px;
+    padding: 4rem 2rem;
+
+    @media (max-width: 576px) { padding: 3rem 1.5rem; }
+  }
+
+  &__eyebrow {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--cf-gold);
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+
+    &::before {
+      content: '';
+      display: inline-block;
+      width: 32px;
+      height: 1.5px;
+      background: var(--cf-gold);
+    }
+  }
+
+  &__title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(2.6rem, 6vw, 4.8rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: #fff;
+    margin-bottom: 1.5rem;
+
+    em {
+      font-style: italic;
+      color: var(--cf-gold-lt);
+    }
+  }
+
+  &__subtitle {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.78);
+    max-width: 520px;
+    margin-bottom: 2.4rem;
+    font-weight: 300;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  &__scroll {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    color: rgba(255,255,255,0.5);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    animation: cf-bounce 2s ease-in-out infinite;
+
+    i { font-size: 1rem; }
+  }
+}
+
+@keyframes cf-bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%       { transform: translateX(-50%) translateY(6px); }
+}
+
+// Hero mini (per pagine interne)
+.cf-hero-mini {
+  position: relative;
+  padding: 5rem 0 4rem;
+  background-color: var(--cf-navy);
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--cf-dark) 0%, var(--cf-navy) 100%);
+    opacity: 0.95;
+  }
+
+  .cf-hero-mini__pattern {
+    position: absolute;
+    inset: 0;
+    opacity: 0.03;
+    background-image: repeating-linear-gradient(
+      45deg,
+      #fff 0, #fff 1px, transparent 0, transparent 50%
+    );
+    background-size: 20px 20px;
+  }
+
+  .container { position: relative; z-index: 1; }
+
+  h1 { color: #fff; }
+  p  { color: rgba(255,255,255,0.7); }
+}
+
+// ── ========================================================================= //
+// ── SECTIONS                                                                   //
+// ── ========================================================================= //
+.cf-section {
+  padding: var(--cf-section-py) 0;
+}
+
+.cf-section-sm {
+  padding: calc(var(--cf-section-py) * 0.55) 0;
+}
+
+.cf-section-title {
+  text-align: center;
+  margin-bottom: 4rem;
+
+  .cf-label { margin-bottom: 0.8rem; display: block; }
+  h2 { margin-bottom: 1rem; }
+  p  { color: var(--cf-stone); max-width: 520px; margin: 0 auto; font-size: 1.05rem; }
+}
+
+// ── Brand Values strip ────────────────────────────────────────────────────────
+.cf-values {
+  background: var(--cf-navy);
+  padding: 3.5rem 0;
+}
+
+.cf-value-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 1.5rem 1rem;
+
+  &__icon {
+    width: 52px;
+    height: 52px;
+    border: 1.5px solid var(--cf-gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    color: var(--cf-gold);
+    font-size: 1.2rem;
+    transition: all var(--cf-transition);
+  }
+
+  &__title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: #fff;
+    margin-bottom: 0.4rem;
+  }
+
+  &__text {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.5;
+  }
+
+  &:hover .cf-value-item__icon {
+    background: var(--cf-gold);
+    color: #fff;
+    transform: scale(1.08);
+  }
+}
+
+// ── Collections / Product Grid ────────────────────────────────────────────────
+.cf-collections { background: var(--cf-warm-wh); }
+
+.cf-collection-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 3px;
+  cursor: pointer;
+  display: block;
+  text-decoration: none;
+
+  &__img-wrap {
+    overflow: hidden;
+    aspect-ratio: 4/5;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+  }
+
+  &:hover &__img-wrap img { transform: scale(1.05); }
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(17,24,32,0.72) 0%, transparent 55%);
+    transition: opacity var(--cf-transition);
+  }
+
+  &:hover &__overlay { opacity: 0.88; }
+
+  &__content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 2rem 1.6rem;
+  }
+
+  &__label {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cf-gold-lt);
+    margin-bottom: 0.4rem;
+  }
+
+  &__title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.7rem;
+    font-weight: 400;
+    color: #fff;
+    margin-bottom: 0.8rem;
+    line-height: 1.1;
+  }
+
+  &__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cf-gold-lt);
+    transform: translateY(8px);
+    opacity: 0;
+    transition: all var(--cf-transition);
+
+    i { font-size: 0.8rem; }
+  }
+
+  &:hover &__cta { transform: translateY(0); opacity: 1; }
+}
+
+// ── About / Brand Story ───────────────────────────────────────────────────────
+.cf-about {
+  background: var(--cf-cream);
+
+  &__media {
+    position: relative;
+
+    img {
+      width: 100%;
+      height: 100%;
+      min-height: 460px;
+      object-fit: cover;
+      border-radius: 3px;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      width: 160px;
+      height: 160px;
+      border: 2px solid var(--cf-gold);
+      border-radius: 3px;
+      opacity: 0.35;
+      pointer-events: none;
+
+      @media (max-width: 768px) { display: none; }
+    }
+  }
+
+  &__content {
+    padding: 2rem 2rem 2rem 3.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    @media (max-width: 991px) { padding: 2.5rem 0 0; }
+  }
+
+  blockquote {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.4rem;
+    font-style: italic;
+    color: var(--cf-navy);
+    border-left: 3px solid var(--cf-gold);
+    padding-left: 1.2rem;
+    margin: 1.5rem 0;
+    line-height: 1.4;
+  }
+}
+
+// ── Statistics / Counter ──────────────────────────────────────────────────────
+.cf-stats {
+  background: var(--cf-navy);
+  padding: 4rem 0;
+
+  .cf-stat {
+    text-align: center;
+    padding: 1rem;
+
+    &__number {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.4rem, 4vw, 3.6rem);
+      font-weight: 300;
+      color: var(--cf-gold);
+      line-height: 1;
+      margin-bottom: 0.4rem;
+
+      sup {
+        font-size: 0.45em;
+        vertical-align: super;
+        color: var(--cf-gold-lt);
+      }
+    }
+
+    &__label {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+    }
+  }
+
+  // Separatori
+  .cf-stat + .cf-stat {
+    border-left: 1px solid rgba(255,255,255,0.08);
+
+    @media (max-width: 767px) { border-left: none; border-top: 1px solid rgba(255,255,255,0.08); }
+  }
+}
+
+// ── Reseller CTA Section ──────────────────────────────────────────────────────
+.cf-reseller-cta {
+  position: relative;
+  background: var(--cf-dark);
+  padding: calc(var(--cf-section-py) * 1.2) 0;
+  overflow: hidden;
+
+  &__bg-pattern {
+    position: absolute;
+    inset: 0;
+    opacity: 0.04;
+    background-image:
+      linear-gradient(var(--cf-gold) 1px, transparent 1px),
+      linear-gradient(90deg, var(--cf-gold) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  &__gold-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--cf-gold), transparent);
+    opacity: 0.7;
+  }
+
+  .container { position: relative; z-index: 1; }
+
+  &__eyebrow { color: var(--cf-gold); }
+
+  &__title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    color: #fff;
+    margin-bottom: 1.2rem;
+
+    em { color: var(--cf-gold-lt); font-style: italic; }
+  }
+
+  &__text {
+    color: rgba(255,255,255,0.65);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    max-width: 600px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+
+  &__benefits {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 2.5rem;
+
+    li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 0.6rem;
+
+      &::before {
+        content: '';
+        flex-shrink: 0;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: var(--cf-gold);
+        margin-top: 0.2rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      i {
+        flex-shrink: 0;
+        color: var(--cf-gold);
+        font-size: 0.9rem;
+        margin-top: 0.15rem;
+        width: 16px;
+      }
+    }
+  }
+
+  &__actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  // Decorative card a destra
+  &__card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(184, 148, 60, 0.25);
+    border-radius: 4px;
+    padding: 2.4rem;
+    backdrop-filter: blur(8px);
+
+    .cf-label { margin-bottom: 1rem; display: block; }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+
+      li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.7rem 0;
+        border-bottom: 1px solid rgba(255,255,255,0.06);
+        font-size: 0.9rem;
+        color: rgba(255,255,255,0.75);
+
+        &:last-child { border-bottom: none; }
+
+        strong {
+          color: var(--cf-gold);
+          font-family: 'Cormorant Garamond', Georgia, serif;
+          font-size: 1.1rem;
+          font-weight: 500;
+        }
+      }
+    }
+  }
+}
+
+// ── Testimonials ──────────────────────────────────────────────────────────────
+.cf-testimonials {
+  background: var(--cf-cream);
+
+  .cf-testimonial {
+    background: #fff;
+    border-radius: 3px;
+    padding: 2rem 2rem 1.8rem;
+    box-shadow: var(--cf-shadow);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+
+    &__stars {
+      color: var(--cf-gold);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+    }
+
+    &__text {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.12rem;
+      font-style: italic;
+      color: var(--cf-navy);
+      line-height: 1.55;
+      flex-grow: 1;
+      margin-bottom: 1.5rem;
+    }
+
+    &__author {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+
+      .cf-testimonial__avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--cf-navy);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--cf-gold);
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: 1.1rem;
+        font-weight: 500;
+        flex-shrink: 0;
+      }
+
+      .cf-testimonial__info {
+        strong { display: block; font-size: 0.88rem; color: var(--cf-navy); }
+        span   { font-size: 0.75rem; color: var(--cf-stone); }
+      }
+    }
+  }
+}
+
+// ── Newsletter ────────────────────────────────────────────────────────────────
+.cf-newsletter {
+  background: var(--cf-navy);
+  padding: 4rem 0;
+
+  h3 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.8rem;
+    font-weight: 400;
+    color: #fff;
+    margin-bottom: 0.5rem;
+  }
+
+  p {
+    color: rgba(255,255,255,0.6);
+    font-size: 0.9rem;
+    margin-bottom: 0;
+  }
+
+  &__form {
+    display: flex;
+    gap: 0;
+    max-width: 480px;
+
+    @media (max-width: 576px) { flex-direction: column; gap: 0.5rem; }
+
+    input {
+      flex-grow: 1;
+      padding: 0.75rem 1.2rem;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-right: none;
+      border-radius: 2px 0 0 2px;
+      color: #fff;
+      font-size: 0.9rem;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      transition: border-color var(--cf-transition);
+
+      &::placeholder { color: rgba(255,255,255,0.35); }
+      &:focus { border-color: var(--cf-gold); }
+
+      @media (max-width: 576px) { border-right: 1px solid rgba(255,255,255,0.15); border-radius: 2px; }
+    }
+
+    button {
+      padding: 0.75rem 1.6rem;
+      background: var(--cf-gold);
+      border: 1px solid var(--cf-gold);
+      border-radius: 0 2px 2px 0;
+      color: #fff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all var(--cf-transition);
+      white-space: nowrap;
+
+      &:hover { background: var(--cf-gold-lt); border-color: var(--cf-gold-lt); }
+
+      @media (max-width: 576px) { border-radius: 2px; }
+    }
+  }
+}
+
+// ── ========================================================================= //
+// ── FOOTER                                                                     //
+// ── ========================================================================= //
+.cf-footer {
+  background: var(--cf-dark);
+  color: rgba(255,255,255,0.65);
+
+  &__main {
+    padding: 5rem 0 3rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  &__brand {
+    .cf-logo-text {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      color: #fff;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 1rem;
+
+      span { color: var(--cf-gold); font-weight: 600; }
+    }
+
+    p {
+      font-size: 0.85rem;
+      line-height: 1.7;
+      max-width: 280px;
+      margin-bottom: 1.5rem;
+    }
+
+    .cf-footer__socials {
+      display: flex;
+      gap: 0.5rem;
+
+      a {
+        width: 34px;
+        height: 34px;
+        border: 1px solid rgba(255,255,255,0.12);
+        border-radius: 2px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: rgba(255,255,255,0.5);
+        font-size: 0.85rem;
+        transition: all var(--cf-transition);
+
+        &:hover {
+          border-color: var(--cf-gold);
+          color: var(--cf-gold);
+          background: rgba(184, 148, 60, 0.08);
+        }
+      }
+    }
+  }
+
+  &__col-title {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 1.2rem;
+    position: relative;
+    padding-bottom: 0.6rem;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 24px;
+      height: 1.5px;
+      background: var(--cf-gold);
+    }
+  }
+
+  &__links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li { margin-bottom: 0.45rem; }
+
+    a {
+      font-size: 0.84rem;
+      color: rgba(255,255,255,0.5);
+      transition: all var(--cf-transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+
+      &:hover {
+        color: var(--cf-gold-lt);
+        padding-left: 4px;
+      }
+    }
+  }
+
+  &__contact-item {
+    display: flex;
+    gap: 0.7rem;
+    margin-bottom: 0.8rem;
+    font-size: 0.84rem;
+
+    i {
+      color: var(--cf-gold);
+      font-size: 0.85rem;
+      flex-shrink: 0;
+      margin-top: 0.15rem;
+    }
+  }
+
+  &__bottom {
+    padding: 1.4rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+
+    p {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.3);
+      margin: 0;
+    }
+
+    .cf-footer__legal-links {
+      display: flex;
+      gap: 1.2rem;
+
+      a {
+        font-size: 0.75rem;
+        color: rgba(255,255,255,0.3);
+        transition: color var(--cf-transition);
+        &:hover { color: var(--cf-gold-lt); }
+      }
+    }
+  }
+}
+
+// Nascondo il footer di default Odoo e lo sostituisco con il nostro
+#footer .o_footer_default_template { display: none !important; }
+
+// ── ========================================================================= //
+// ── SHOP / E-COMMERCE                                                          //
+// ── ========================================================================= //
+.oe_website_sale {
+
+  // Filtri sidebar
+  .js_attributes {
+    background: #fff;
+    border: 1px solid var(--cf-border);
+    border-radius: 3px;
+    padding: 1.5rem;
+
+    h6 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cf-navy);
+      margin-bottom: 0.8rem;
+    }
+  }
+
+  // Product cards
+  .o_wsale_products_main_col .o_product_image_container {
+    overflow: hidden;
+    border-radius: 3px;
+    aspect-ratio: 1;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+  }
+
+  .o_wsale_product_btn {
+    .btn-primary { @extend .btn-primary; }
+  }
+
+  .product_price {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--cf-navy);
+
+    .oe_currency_value { font-size: 1.25rem; }
+
+    .o_reseller_price_badge {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.68rem;
+      background: var(--cf-gold);
+      color: #fff;
+      padding: 0.2rem 0.5rem;
+      border-radius: 2px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+  }
+
+  .o_product_image_container:hover img { transform: scale(1.04); }
+
+  // Product detail page
+  .o_wsale_product_info_price {
+    .h4 { font-size: 2rem; color: var(--cf-navy); }
+    del  { color: var(--cf-stone); font-size: 1rem; }
+  }
+
+  #product_detail {
+    .cf-reseller-price-box {
+      background: var(--cf-cream);
+      border: 1px solid var(--cf-border);
+      border-left: 3px solid var(--cf-gold);
+      border-radius: 3px;
+      padding: 1.2rem 1.4rem;
+      margin-bottom: 1.2rem;
+
+      .cf-reseller-price-label {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--cf-gold);
+        margin-bottom: 0.3rem;
+      }
+
+      .cf-reseller-price-value {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: 1.8rem;
+        font-weight: 500;
+        color: var(--cf-navy);
+      }
+    }
+  }
+}
+
+// ── ========================================================================= //
+// ── RESELLER PORTAL (estende website_reseller_portal)                          //
+// ── ========================================================================= //
+
+// Badge rivenditore nella navbar
+.cf-reseller-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: linear-gradient(135deg, var(--cf-gold) 0%, var(--cf-gold-lt) 100%);
+  color: #fff;
+  padding: 0.2rem 0.7rem 0.2rem 0.5rem;
+  border-radius: 20px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  i { font-size: 0.7rem; }
+}
+
+// Progress tier bar
+.cf-tier-progress {
+  background: rgba(255,255,255,0.06);
+  border-radius: 2px;
+  height: 6px;
+  overflow: hidden;
+
+  &__fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--cf-gold), var(--cf-gold-lt));
+    border-radius: 2px;
+    transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+// Dashboard rivenditore
+.cf-reseller-dashboard {
+  background: var(--cf-cream);
+  min-height: 100vh;
+
+  .cf-dashboard-card {
+    background: #fff;
+    border: 1px solid var(--cf-border);
+    border-radius: 4px;
+    padding: 1.8rem;
+    height: 100%;
+    transition: box-shadow var(--cf-transition);
+
+    &:hover { box-shadow: var(--cf-shadow); }
+
+    &__icon {
+      width: 48px;
+      height: 48px;
+      background: var(--cf-cream);
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--cf-gold);
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    &__value {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2rem;
+      font-weight: 500;
+      color: var(--cf-navy);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+
+    &__label {
+      font-size: 0.78rem;
+      color: var(--cf-stone);
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: 0.06em;
+    }
+  }
+}
+
+// Application form
+.cf-application-card {
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: var(--cf-shadow-lg);
+  overflow: hidden;
+
+  &__header {
+    background: var(--cf-navy);
+    padding: 2.5rem 2.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0.05;
+      background: repeating-linear-gradient(
+        45deg, #fff 0, #fff 1px, transparent 0, transparent 50%
+      );
+      background-size: 16px 16px;
+    }
+  }
+
+  &__body { padding: 2.5rem; }
+
+  .form-label {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cf-navy);
+    margin-bottom: 0.4rem;
+  }
+
+  .form-control, .form-select {
+    border-color: var(--cf-border);
+    border-radius: 2px;
+    font-size: 0.92rem;
+    transition: all var(--cf-transition);
+
+    &:focus {
+      border-color: var(--cf-gold);
+      box-shadow: 0 0 0 3px rgba(184, 148, 60, 0.12);
+    }
+  }
+}
+
+// ── ========================================================================= //
+// ── FORMS / GENERAL UI                                                         //
+// ── ========================================================================= //
+.form-control, .form-select {
+  border-color: var(--cf-border);
+  border-radius: 2px;
+  font-family: 'Inter', sans-serif;
+
+  &:focus {
+    border-color: var(--cf-gold);
+    box-shadow: 0 0 0 3px rgba(184, 148, 60, 0.12);
+  }
+}
+
+// Alert/Badges
+.badge {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  border-radius: 2px;
+  padding: 0.3em 0.6em;
+}
+
+// ── ========================================================================= //
+// ── BREADCRUMB                                                                 //
+// ── ========================================================================= //
+.breadcrumb {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+
+  &-item {
+    color: var(--cf-stone);
+
+    a { color: var(--cf-stone); &:hover { color: var(--cf-gold); } }
+
+    &.active { color: var(--cf-navy); font-weight: 500; }
+  }
+
+  &-item + &-item::before { color: var(--cf-border); }
+}
+
+// ── ========================================================================= //
+// ── PAGINATION                                                                 //
+// ── ========================================================================= //
+.pagination {
+  .page-link {
+    color: var(--cf-navy);
+    border-color: var(--cf-border);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.82rem;
+    border-radius: 2px !important;
+    transition: all var(--cf-transition);
+
+    &:hover {
+      background: var(--cf-cream);
+      border-color: var(--cf-gold);
+      color: var(--cf-gold);
+    }
+  }
+
+  .page-item.active .page-link {
+    background: var(--cf-navy);
+    border-color: var(--cf-navy);
+    color: #fff;
+  }
+}
+
+// ── ========================================================================= //
+// ── SCROLL TO TOP                                                              //
+// ── ========================================================================= //
+.cf-scroll-top {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 44px;
+  height: 44px;
+  background: var(--cf-navy);
+  color: var(--cf-gold);
+  border: none;
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 999;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: all var(--cf-transition);
+  box-shadow: 0 4px 20px rgba(28,43,58,0.35);
+
+  &.visible { opacity: 1; transform: translateY(0); }
+  &:hover { background: var(--cf-gold); color: #fff; }
+}
+
+// ── ========================================================================= //
+// ── ODOO WEBSITE BUILDER COMPATIBILITY                                         //
+// ── ========================================================================= //
+
+// Nascondi elementi UI builder in preview
+.o_editable { outline: none; }
+
+// Website Sale override aggiuntivo
+.o_cart_summary { border-color: var(--cf-border); }
+.o_website_sale_main_product .product_details h1 { font-family: 'Cormorant Garamond', Georgia, serif; }
+
+// Checkout steps
+.o_wizard .nav-tabs {
+  border-bottom: 2px solid var(--cf-border);
+
+  .nav-link {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cf-stone);
+
+    &.active {
+      color: var(--cf-navy);
+      border-bottom-color: var(--cf-gold);
+    }
+  }
+}
+
+// ── ========================================================================= //
+// ── ANIMATIONS                                                                 //
+// ── ========================================================================= //
+@keyframes cf-fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cf-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.cf-animate-up {
+  animation: cf-fade-up 0.6s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+[data-cf-delay="1"] { animation-delay: 0.1s; }
+[data-cf-delay="2"] { animation-delay: 0.2s; }
+[data-cf-delay="3"] { animation-delay: 0.3s; }
+[data-cf-delay="4"] { animation-delay: 0.4s; }
+[data-cf-delay="5"] { animation-delay: 0.5s; }
+
+// ── ========================================================================= //
+// ── RESPONSIVE                                                                 //
+// ── ========================================================================= //
+@media (max-width: 991px) {
+  :root { --cf-section-py: 64px; }
+  body  { padding-top: var(--cf-header-h); }
+
+  .cf-about__content { padding-left: 0; }
+  .cf-reseller-cta__card { margin-top: 2.5rem; }
+  .cf-stats .cf-stat + .cf-stat { border-left: none; border-top: 1px solid rgba(255,255,255,0.08); }
+}
+
+@media (max-width: 767px) {
+  :root { --cf-section-py: 48px; }
+
+  .cf-newsletter .row { gap: 1.5rem; }
+  .cf-footer__main .row { gap: 2rem; }
+  .cf-footer__bottom { flex-direction: column; align-items: flex-start; }
+}

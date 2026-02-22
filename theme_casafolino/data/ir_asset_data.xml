@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+  <!-- =========================================================
+       IR.ASSET — Registrazione SCSS/CSS nel bundle frontend
+       =========================================================
+
+       ORDINE DI CARICAMENTO CRITICO:
+       seq=5  → primary_variables.scss  (PRIMA di Bootstrap)
+       seq=999 → theme.scss              (DOPO tutto il resto)
+       seq=1000 → snippets.scss          (DOPO theme.scss)
+       ========================================================= -->
+
+  <!-- 1. Variabili primarie: sovrascrive Bootstrap/Odoo PRIMA della compilazione -->
+  <record id="asset_primary_variables" model="ir.asset">
+    <field name="name">theme_casafolino — Primary Variables</field>
+    <field name="key">theme_casafolino.primary_variables</field>
+    <field name="bundle">web.assets_frontend</field>
+    <field name="path">theme_casafolino/static/src/scss/primary_variables.scss</field>
+    <field name="sequence">5</field>
+    <field name="active">True</field>
+  </record>
+
+  <!-- 2. Stili principali del tema — dopo Bootstrap -->
+  <record id="asset_theme_scss" model="ir.asset">
+    <field name="name">theme_casafolino — Theme Main Styles</field>
+    <field name="key">theme_casafolino.theme_scss</field>
+    <field name="bundle">web.assets_frontend</field>
+    <field name="path">theme_casafolino/static/src/scss/theme.scss</field>
+    <field name="sequence">999</field>
+    <field name="active">True</field>
+  </record>
+
+  <!-- 3. Stili snippet — dopo il tema principale -->
+  <record id="asset_snippets_scss" model="ir.asset">
+    <field name="name">theme_casafolino — Snippets Styles</field>
+    <field name="key">theme_casafolino.snippets_scss</field>
+    <field name="bundle">web.assets_frontend</field>
+    <field name="path">theme_casafolino/static/src/scss/snippets.scss</field>
+    <field name="sequence">1000</field>
+    <field name="active">True</field>
+  </record>
+
+</odoo>

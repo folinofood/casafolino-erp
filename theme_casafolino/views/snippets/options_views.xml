@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+  <!-- =========================================================
+       SNIPPET OPTIONS — Opzioni pannello laterale Website Builder
+       ========================================================= -->
+
+  <!-- Opzioni per CF Hero Banner -->
+  <template id="cf_hero_options" name="CF Hero Banner Options"
+            inherit_id="website.snippet_options">
+
+    <xpath expr="." position="inside">
+      <div data-js="CFHero" data-selector=".s_cf_hero_banner" data-apply-to=".s_cf_hero_banner">
+
+        <!-- Altezza minima -->
+        <we-select string="Altezza">
+          <we-button data-select-style="min-height: 50vh">50vh</we-button>
+          <we-button data-select-style="min-height: 70vh">70vh</we-button>
+          <we-button data-select-style="min-height: 90vh" class="active">90vh</we-button>
+          <we-button data-select-style="min-height: 100vh">100vh</we-button>
+        </we-select>
+
+        <!-- Allineamento testo -->
+        <we-select string="Allineamento" data-apply-to=".container">
+          <we-button data-select-class="text-start">Sinistra</we-button>
+          <we-button data-select-class="text-center">Centro</we-button>
+        </we-select>
+
+      </div>
+    </xpath>
+
+  </template>
+
+  <!-- Opzioni per CF Stats Row -->
+  <template id="cf_stats_options" name="CF Stats Options"
+            inherit_id="website.snippet_options">
+
+    <xpath expr="." position="inside">
+      <div data-js="CFStats" data-selector=".s_cf_stats_row">
+
+        <!-- Sfondo -->
+        <we-select string="Sfondo">
+          <we-button data-select-style="background-color: #1C2B3A" class="active">Navy</we-button>
+          <we-button data-select-style="background-color: #111820">Scuro</we-button>
+          <we-button data-select-style="background-color: #B8943C">Oro</we-button>
+          <we-button data-select-style="background-color: #F5F0E8">Crema</we-button>
+        </we-select>
+
+      </div>
+    </xpath>
+
+  </template>
+
+  <!-- Opzioni per CF Text + Image -->
+  <template id="cf_text_image_options" name="CF Text+Image Options"
+            inherit_id="website.snippet_options">
+
+    <xpath expr="." position="inside">
+      <div data-js="CFTextImage" data-selector=".s_cf_text_image">
+
+        <!-- Layout -->
+        <we-select string="Layout">
+          <we-button data-select-class="">Immagine sinistra</we-button>
+          <we-button data-select-class="s_cf_text_image--reversed">Immagine destra</we-button>
+        </we-select>
+
+        <!-- Sfondo sezione -->
+        <we-select string="Sfondo" data-apply-to=".s_cf_text_image">
+          <we-button data-select-style="background-color: #FFFEF9">Bianco caldo</we-button>
+          <we-button data-select-style="background-color: #F5F0E8" class="active">Crema</we-button>
+          <we-button data-select-style="background-color: #ffffff">Bianco</we-button>
+        </we-select>
+
+      </div>
+    </xpath>
+
+  </template>
+
+  <!-- Opzioni per CF Reseller CTA -->
+  <template id="cf_reseller_cta_options" name="CF Reseller CTA Options"
+            inherit_id="website.snippet_options">
+
+    <xpath expr="." position="inside">
+      <div data-js="CFResellerCta" data-selector=".s_cf_reseller_cta">
+
+        <!-- Mostra/nascondi card tier -->
+        <we-checkbox string="Mostra card Tier" data-toggle-class="s_cf_reseller_cta--no-card" data-apply-to=".cf-reseller-cta__card"/>
+
+      </div>
+    </xpath>
+
+  </template>
+
+</odoo>
