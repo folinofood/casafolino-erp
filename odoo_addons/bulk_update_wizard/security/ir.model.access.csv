@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_bulk_update_purchase_wizard_user,bulk.update.purchase.wizard user,model_bulk_update_purchase_wizard,purchase.group_purchase_user,1,1,1,1
+access_bulk_update_purchase_wizard_manager,bulk.update.purchase.wizard manager,model_bulk_update_purchase_wizard,purchase.group_purchase_manager,1,1,1,1
+access_bulk_update_picking_wizard_user,bulk.update.picking.wizard user,model_bulk_update_picking_wizard,stock.group_stock_user,1,1,1,1
+access_bulk_update_picking_wizard_manager,bulk.update.picking.wizard manager,model_bulk_update_picking_wizard,stock.group_stock_manager,1,1,1,1
+access_bulk_update_product_wizard_user,bulk.update.product.wizard user,model_bulk_update_product_wizard,stock.group_stock_user,1,1,1,1
+access_bulk_update_product_wizard_manager,bulk.update.product.wizard manager,model_bulk_update_product_wizard,stock.group_stock_manager,1,1,1,1

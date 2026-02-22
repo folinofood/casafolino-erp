@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         WIZARD: Aggiornamento Massivo Prodotti
+    ═══════════════════════════════════════════════════════════════════ -->
+
+    <record id="view_bulk_update_product_wizard_form" model="ir.ui.view">
+        <field name="name">bulk.update.product.wizard.form</field>
+        <field name="model">bulk.update.product.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Aggiornamento Massivo Prodotti">
+                <sheet>
+                    <div class="alert alert-info" role="alert">
+                        <i class="fa fa-info-circle"/> Stai modificando
+                        <strong><field name="product_count" nolabel="1"/></strong>
+                        prodotti.
+                    </div>
+
+                    <group string="Prodotti selezionati">
+                        <field name="product_ids" widget="many2many_tags"/>
+                    </group>
+
+                    <separator string="Campi da aggiornare"/>
+
+                    <!-- Route logistiche -->
+                    <group>
+                        <group>
+                            <field name="update_routes" widget="boolean_toggle"/>
+                        </group>
+                        <group attrs="{'invisible': [('update_routes', '=', False)]}">
+                            <field name="route_ids" widget="many2many_tags"
+                                   attrs="{'required': [('update_routes', '=', True)]}"/>
+                        </group>
+                    </group>
+
+                    <!-- Categoria interna -->
+                    <group>
+                        <group>
+                            <field name="update_categ" widget="boolean_toggle"/>
+                        </group>
+                        <group attrs="{'invisible': [('update_categ', '=', False)]}">
+                            <field name="categ_id"
+                                   attrs="{'required': [('update_categ', '=', True)]}"/>
+                        </group>
+                    </group>
+
+                    <!-- Unità di misura -->
+                    <group>
+                        <group>
+                            <field name="update_uom" widget="boolean_toggle"/>
+                        </group>
+                        <group attrs="{'invisible': [('update_uom', '=', False)]}">
+                            <field name="uom_id"
+                                   attrs="{'required': [('update_uom', '=', True)]}"/>
+                        </group>
+                    </group>
+
+                    <!-- UoM acquisto -->
+                    <group>
+                        <group>
+                            <field name="update_uom_po" widget="boolean_toggle"/>
+                        </group>
+                        <group attrs="{'invisible': [('update_uom_po', '=', False)]}">
+                            <field name="uom_po_id"
+                                   attrs="{'required': [('update_uom_po', '=', True)]}"/>
+                        </group>
+                    </group>
+
+                    <!-- Lead time acquisto -->
+                    <group>
+                        <group>
+                            <field name="update_purchase_delay" widget="boolean_toggle"/>
+                        </group>
+                        <group attrs="{'invisible': [('update_purchase_delay', '=', False)]}">
+                            <field name="purchase_delay"/>
+                        </group>
+                    </group>
+
+                    <!-- Responsabile -->
+                    <group>
+                        <group>
+                            <field name="update_responsible" widget="boolean_toggle"/>
+                        </group>
+                        <group attrs="{'invisible': [('update_responsible', '=', False)]}">
+                            <field name="responsible_id"
+                                   attrs="{'required': [('update_responsible', '=', True)]}"/>
+                        </group>
+                    </group>
+                </sheet>
+
+                <footer>
+                    <button name="action_apply"
+                            string="Applica modifiche"
+                            type="object"
+                            class="btn-primary"
+                            confirm="Confermi l'aggiornamento massivo dei prodotti?"/>
+                    <button name="action_cancel"
+                            string="Annulla"
+                            type="object"
+                            class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action per aprire il wizard da Prodotti -->
+    <record id="action_bulk_update_product_wizard" model="ir.actions.act_window">
+        <field name="name">Aggiornamento Massivo</field>
+        <field name="res_model">bulk.update.product.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="product.model_product_template"/>
+        <field name="binding_view_types">list</field>
+        <field name="context">{
+            'default_product_ids': active_ids
+        }</field>
+    </record>
+
+</odoo>

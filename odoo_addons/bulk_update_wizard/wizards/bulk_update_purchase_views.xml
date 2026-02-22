@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         WIZARD: Aggiornamento Massivo Ordini di Acquisto
+    ═══════════════════════════════════════════════════════════════════ -->
+
+    <record id="view_bulk_update_purchase_wizard_form" model="ir.ui.view">
+        <field name="name">bulk.update.purchase.wizard.form</field>
+        <field name="model">bulk.update.purchase.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Aggiornamento Massivo Ordini di Acquisto">
+                <sheet>
+                    <div class="alert alert-info" role="alert">
+                        <i class="fa fa-info-circle"/> Stai per modificare
+                        <strong><field name="order_count" nolabel="1"/></strong>
+                        ordini di acquisto. Seleziona i campi da aggiornare e i nuovi valori.
+                    </div>
+
+                    <group string="Ordini selezionati">
+                        <field name="purchase_order_ids" widget="many2many_tags"
+                               options="{'color_field': 'priority'}"/>
+                    </group>
+
+                    <separator string="Campi da aggiornare"/>
+
+                    <!-- Magazzino / Tipo Operazione -->
+                    <group>
+                        <group>
+                            <field name="update_picking_type" widget="boolean_toggle"/>
+                        </group>
+                        <group attrs="{'invisible': [('update_picking_type', '=', False)]}">
+                            <field name="picking_type_id"
+                                   attrs="{'required': [('update_picking_type', '=', True)]}"
+                                   options="{'no_create': True}"/>
+                        </group>
+                    </group>
+
+                    <!-- Posizione destinazione picking -->
+                    <group>
+                        <group>
+                            <field name="update_dest_location" widget="boolean_toggle"/>
+                        </group>
+                        <group attrs="{'invisible': [('update_dest_location', '=', False)]}">
+                            <field name="dest_location_id"
+                                   attrs="{'required': [('update_dest_location', '=', True)]}"
+                                   options="{'no_create': True}"/>
+                        </group>
+                    </group>
+
+                    <!-- Responsabile -->
+                    <group>
+                        <group>
+                            <field name="update_user" widget="boolean_toggle"/>
+                        </group>
+                        <group attrs="{'invisible': [('update_user', '=', False)]}">
+                            <field name="user_id"
+                                   attrs="{'required': [('update_user', '=', True)]}"/>
+                        </group>
+                    </group>
+
+                    <!-- Condizioni pagamento -->
+                    <group>
+                        <group>
+                            <field name="update_payment_term" widget="boolean_toggle"/>
+                        </group>
+                        <group attrs="{'invisible': [('update_payment_term', '=', False)]}">
+                            <field name="payment_term_id"
+                                   attrs="{'required': [('update_payment_term', '=', True)]}"/>
+                        </group>
+                    </group>
+
+                    <!-- Incoterm -->
+                    <group>
+                        <group>
+                            <field name="update_incoterm" widget="boolean_toggle"/>
+                        </group>
+                        <group attrs="{'invisible': [('update_incoterm', '=', False)]}">
+                            <field name="incoterm_id"
+                                   attrs="{'required': [('update_incoterm', '=', True)]}"/>
+                        </group>
+                    </group>
+
+                    <separator string="Opzioni avanzate"/>
+                    <group>
+                        <field name="force_update_done" widget="boolean_toggle"/>
+                    </group>
+                    <div class="alert alert-warning" role="alert"
+                         attrs="{'invisible': [('force_update_done', '=', False)]}">
+                        <i class="fa fa-exclamation-triangle"/>
+                        <strong>Attenzione:</strong> saranno aggiornati anche i trasferimenti
+                        già completati (stato "Fatto"). Verificare la coerenza con la
+                        contabilità di magazzino.
+                    </div>
+
+                    <!-- Anteprima -->
+                    <separator string="Anteprima modifiche"/>
+                    <field name="preview_html" readonly="1"/>
+                </sheet>
+
+                <footer>
+                    <button name="action_apply"
+                            string="Applica modifiche"
+                            type="object"
+                            class="btn-primary"
+                            confirm="Confermi l'aggiornamento massivo? L'operazione non può essere annullata automaticamente."/>
+                    <button name="action_cancel"
+                            string="Annulla"
+                            type="object"
+                            class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action per aprire il wizard da Ordini di Acquisto -->
+    <record id="action_bulk_update_purchase_wizard" model="ir.actions.act_window">
+        <field name="name">Aggiornamento Massivo</field>
+        <field name="res_model">bulk.update.purchase.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="purchase.model_purchase_order"/>
+        <field name="binding_view_types">list</field>
+        <field name="context">{
+            'default_purchase_order_ids': active_ids
+        }</field>
+    </record>
+
+</odoo>

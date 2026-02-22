@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Aggiunge multi_edit alla lista trasferimenti per consentire la selezione multipla -->
+    <record id="view_picking_tree_inherit_bulk" model="ir.ui.view">
+        <field name="name">stock.picking.tree.inherit.bulk.update</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.vpicktree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="multi_edit">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
