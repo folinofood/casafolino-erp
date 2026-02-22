@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Theme Casafolino — Anteprima</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cf-navy:#1C2B3A;--cf-gold:#B8943C;--cf-gold-lt:#D4AF6A;
+  --cf-cream:#F5F0E8;--cf-stone:#8C8478;--cf-dark:#111820;
+  --cf-warm-wh:#FFFEF9;--cf-border:#E5DDD0;
+  --cf-shadow:0 4px 32px rgba(28,43,58,.10);
+  --cf-shadow-lg:0 12px 60px rgba(28,43,58,.18);
+  --cf-transition:.28s cubic-bezier(.4,0,.2,1);
+  --cf-header-h:72px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--cf-warm-wh);color:#2C2822;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-height:1.1;color:var(--cf-navy)}
+p{line-height:1.7}
+a{color:var(--cf-navy);text-decoration:none;transition:color var(--cf-transition)}
+a:hover{color:var(--cf-gold)}
+img{max-width:100%;height:auto}
+.container{max-width:1200px;margin:0 auto;padding:0 1.5rem}
+.row{display:flex;flex-wrap:wrap;margin:0 -.75rem}
+.col-2{flex:0 0 16.666%;max-width:16.666%;padding:0 .75rem}
+.col-3{flex:0 0 25%;max-width:25%;padding:0 .75rem}
+.col-4{flex:0 0 33.333%;max-width:33.333%;padding:0 .75rem}
+.col-5{flex:0 0 41.666%;max-width:41.666%;padding:0 .75rem}
+.col-6{flex:0 0 50%;max-width:50%;padding:0 .75rem}
+.col-7{flex:0 0 58.333%;max-width:58.333%;padding:0 .75rem}
+.col-8{flex:0 0 66.666%;max-width:66.666%;padding:0 .75rem}
+.col-12{flex:0 0 100%;max-width:100%;padding:0 .75rem}
+.g-3{gap:1rem}
+.gy-4>*{margin-bottom:1.5rem}
+.gy-5>*{margin-bottom:2rem}
+.text-center{text-align:center}
+.d-flex{display:flex}
+.align-items-center{align-items:center}
+.justify-content-center{justify-content:center}
+.gap-2{gap:.5rem}
+.gap-3{gap:1rem}
+.flex-wrap{flex-wrap:wrap}
+.mt-2{margin-top:.5rem}.mt-3{margin-top:1rem}.mt-4{margin-top:1.5rem}
+.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:1rem}.mb-4{margin-bottom:1.5rem}
+.ms-2{margin-left:.5rem}.me-1{margin-right:.25rem}.me-2{margin-right:.5rem}
+
+/* ── Label eyebrow ── */
+.cf-label{font-family:'Space Grotesk',sans-serif;font-size:.72rem;font-weight:600;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--cf-gold);display:block}
+
+/* ── Divider ── */
+.cf-divider{width:44px;height:2px;background:var(--cf-gold);border:none;margin:1rem 0}
+
+/* ── Buttons ── */
+.btn{font-family:'Space Grotesk',sans-serif;font-size:.82rem;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;border-radius:2px;
+  padding:.7rem 2rem;transition:all var(--cf-transition);
+  border-width:1.5px;border-style:solid;cursor:pointer;display:inline-flex;
+  align-items:center;gap:.4rem;white-space:nowrap;text-decoration:none}
+.btn-primary{background:var(--cf-navy);border-color:var(--cf-navy);color:#fff}
+.btn-primary:hover{background:var(--cf-gold);border-color:var(--cf-gold);color:#fff;transform:translateY(-1px)}
+.btn-gold{background:linear-gradient(135deg,var(--cf-gold),var(--cf-gold-lt));
+  border-color:transparent;color:#fff}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(184,148,60,.4);color:#fff}
+.btn-outline-light{border-color:rgba(255,255,255,.55);color:#fff;background:transparent}
+.btn-outline-light:hover{background:rgba(255,255,255,.1);border-color:#fff;color:#fff}
+.btn-secondary{background:transparent;border-color:var(--cf-gold);color:var(--cf-gold)}
+.btn-secondary:hover{background:var(--cf-gold);color:#fff}
+.btn-lg{padding:.9rem 2.4rem;font-size:.88rem}
+.btn-sm{padding:.45rem 1.1rem;font-size:.72rem}
+
+/* ═══════════════════════════════════════════════ HEADER */
+.cf-header{position:sticky;top:0;z-index:100;height:var(--cf-header-h);
+  background:var(--cf-navy);box-shadow:0 2px 24px rgba(17,24,32,.4)}
+.cf-header__inner{display:flex;align-items:center;justify-content:space-between;
+  height:100%;padding:0 2.5rem;max-width:1400px;margin:0 auto}
+.cf-logo-text{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.55rem;
+  font-weight:400;letter-spacing:.14em;color:#fff;text-transform:uppercase;line-height:1}
+.cf-logo-text span{color:var(--cf-gold);font-weight:600}
+.cf-nav{display:flex;list-style:none;gap:0}
+.cf-nav li a{display:flex;align-items:center;height:var(--cf-header-h);
+  padding:0 1.1rem;font-family:'Space Grotesk',sans-serif;font-size:.77rem;
+  font-weight:500;letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(255,255,255,.82);border-bottom:2px solid transparent;
+  transition:all var(--cf-transition)}
+.cf-nav li a:hover,.cf-nav li a.active{color:#fff;border-bottom-color:var(--cf-gold)}
+.cf-header__actions{display:flex;align-items:center;gap:.4rem}
+.cf-icon-btn{width:38px;height:38px;background:transparent;border:none;
+  color:rgba(255,255,255,.75);font-size:1rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;border-radius:2px;
+  transition:all var(--cf-transition);position:relative}
+.cf-icon-btn:hover{color:#fff;background:rgba(255,255,255,.08)}
+.cf-header__cta{font-size:.74rem;padding:.45rem 1.1rem;background:var(--cf-gold);
+  border:none;border-radius:2px;color:#fff;font-family:'Space Grotesk',sans-serif;
+  font-weight:600;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;
+  transition:all var(--cf-transition)}
+.cf-header__cta:hover{background:var(--cf-gold-lt);transform:translateY(-1px)}
+
+/* ═══════════════════════════════════════════════ HERO */
+.cf-hero{position:relative;min-height:calc(100vh - var(--cf-header-h));
+  display:flex;align-items:center;overflow:hidden;background:var(--cf-dark)}
+.cf-hero__bg{position:absolute;inset:0;background:
+  linear-gradient(135deg,#0d1a26 0%,#1C2B3A 45%,#243650 100%)}
+.cf-hero__pattern{position:absolute;inset:0;opacity:.04}
+.cf-hero__content{position:relative;z-index:2;max-width:760px;padding:4rem 0}
+.cf-hero__eyebrow{font-family:'Space Grotesk',sans-serif;font-size:.72rem;
+  font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--cf-gold);
+  margin-bottom:1.2rem;display:flex;align-items:center;gap:.8rem}
+.cf-hero__eyebrow::before{content:'';display:block;width:32px;
+  height:1.5px;background:var(--cf-gold)}
+.cf-hero__title{font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:clamp(2.6rem,5.5vw,4.6rem);font-weight:300;line-height:1.04;
+  color:#fff;margin-bottom:1.4rem}
+.cf-hero__title em{font-style:italic;color:var(--cf-gold-lt)}
+.cf-hero__subtitle{font-size:1.05rem;line-height:1.75;
+  color:rgba(255,255,255,.72);max-width:500px;margin-bottom:2.2rem;font-weight:300}
+.cf-hero__actions{display:flex;gap:1rem;flex-wrap:wrap}
+.cf-hero__scroll{position:absolute;bottom:2.5rem;left:50%;
+  transform:translateX(-50%);display:flex;flex-direction:column;
+  align-items:center;gap:.4rem;color:rgba(255,255,255,.4);
+  font-family:'Space Grotesk',sans-serif;font-size:.62rem;
+  letter-spacing:.15em;text-transform:uppercase;
+  animation:bounce 2s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}
+  50%{transform:translateX(-50%) translateY(7px)}}
+
+/* ═══════════════════════════════════════════════ VALUES */
+.cf-values{background:var(--cf-navy);padding:3.5rem 0}
+.cf-value-item{text-align:center;padding:1.5rem 1rem}
+.cf-value-item__icon{width:52px;height:52px;border:1.5px solid var(--cf-gold);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  margin:0 auto 1rem;color:var(--cf-gold);font-size:1.2rem;
+  transition:all var(--cf-transition)}
+.cf-value-item:hover .cf-value-item__icon{background:var(--cf-gold);color:#fff;transform:scale(1.1)}
+.cf-value-item__title{font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:1.15rem;font-weight:500;color:#fff;margin-bottom:.35rem}
+.cf-value-item__text{font-size:.8rem;color:rgba(255,255,255,.5);line-height:1.5}
+
+/* ═══════════════════════════════════════════════ SECTION */
+.cf-section{padding:96px 0}
+.cf-section-title{text-align:center;margin-bottom:3.5rem}
+.cf-section-title h2{margin:.5rem 0 1rem;font-size:clamp(1.8rem,3vw,2.6rem)}
+.cf-section-title p{color:var(--cf-stone);max-width:500px;margin:0 auto;font-size:1rem}
+
+/* ═══════════════════════════════════════════════ COLLECTION CARDS */
+.cf-collection-card{position:relative;overflow:hidden;border-radius:3px;
+  cursor:pointer;display:block;text-decoration:none}
+.cf-collection-card__img-wrap{overflow:hidden}
+.cf-collection-card__img-wrap > div{width:100%;transition:transform .6s cubic-bezier(.4,0,.2,1)}
+.cf-collection-card:hover .cf-collection-card__img-wrap > div{transform:scale(1.05)}
+.cf-collection-card__overlay{position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(17,24,32,.72) 0%,transparent 55%);
+  transition:opacity var(--cf-transition)}
+.cf-collection-card:hover .cf-collection-card__overlay{opacity:.9}
+.cf-collection-card__content{position:absolute;bottom:0;left:0;right:0;padding:1.8rem 1.6rem}
+.cf-collection-card__label{font-family:'Space Grotesk',sans-serif;font-size:.63rem;
+  font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--cf-gold-lt);margin-bottom:.3rem}
+.cf-collection-card__title{font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:1.65rem;font-weight:400;color:#fff;line-height:1.1;margin-bottom:.6rem}
+.cf-collection-card__cta{font-family:'Space Grotesk',sans-serif;font-size:.7rem;
+  font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--cf-gold-lt);
+  display:inline-flex;align-items:center;gap:.4rem;
+  opacity:0;transform:translateY(6px);transition:all var(--cf-transition)}
+.cf-collection-card:hover .cf-collection-card__cta{opacity:1;transform:translateY(0)}
+
+/* ═══════════════════════════════════════════════ ABOUT */
+.cf-about{background:var(--cf-cream)}
+.cf-about__media{position:relative}
+.cf-about__media::after{content:'';position:absolute;bottom:-16px;right:-16px;
+  width:120px;height:120px;border:2px solid var(--cf-gold);border-radius:3px;opacity:.3;pointer-events:none}
+.cf-about__content{padding:2rem 2rem 2rem 3rem;display:flex;flex-direction:column;justify-content:center}
+blockquote.cf-quote{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.35rem;
+  font-style:italic;color:var(--cf-navy);border-left:3px solid var(--cf-gold);
+  padding-left:1.2rem;margin:1.3rem 0;line-height:1.45}
+
+/* ═══════════════════════════════════════════════ STATS */
+.cf-stats{background:var(--cf-navy);padding:4.5rem 0}
+.cf-stat{text-align:center;padding:1rem}
+.cf-stat__number{font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:clamp(2.2rem,4vw,3.4rem);font-weight:300;color:var(--cf-gold);line-height:1;margin-bottom:.35rem}
+.cf-stat__number sup{font-size:.45em;color:var(--cf-gold-lt);vertical-align:super}
+.cf-stat__label{font-family:'Space Grotesk',sans-serif;font-size:.68rem;
+  font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.stats-sep{border-left:1px solid rgba(255,255,255,.08)}
+
+/* ═══════════════════════════════════════════════ RESELLER CTA */
+.cf-reseller-cta{position:relative;background:var(--cf-dark);
+  padding:110px 0;overflow:hidden}
+.cf-reseller-cta__pattern{position:absolute;inset:0;opacity:.04;
+  background-image:linear-gradient(var(--cf-gold) 1px,transparent 1px),
+  linear-gradient(90deg,var(--cf-gold) 1px,transparent 1px);
+  background-size:60px 60px}
+.cf-reseller-cta__top-line{position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--cf-gold),transparent);opacity:.6}
+.cf-reseller-cta__title{font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:clamp(2rem,3.5vw,3rem);font-weight:300;color:#fff;margin:.7rem 0 1rem;line-height:1.1}
+.cf-reseller-cta__title em{color:var(--cf-gold-lt);font-style:italic}
+.cf-reseller-cta__text{color:rgba(255,255,255,.62);font-size:1rem;
+  line-height:1.75;max-width:560px;font-weight:300;margin-bottom:1.6rem}
+.cf-benefits{list-style:none;margin-bottom:2rem}
+.cf-benefits li{display:flex;align-items:flex-start;gap:.75rem;
+  font-size:.88rem;color:rgba(255,255,255,.72);margin-bottom:.55rem}
+.cf-benefits li i{color:var(--cf-gold);font-size:.9rem;flex-shrink:0;margin-top:.1rem}
+.cf-reseller-card{background:rgba(255,255,255,.04);border:1px solid rgba(184,148,60,.25);
+  border-radius:4px;padding:2.2rem}
+.cf-reseller-card .cf-tier-list{list-style:none;margin-top:1rem}
+.cf-reseller-card .cf-tier-list li{display:flex;justify-content:space-between;
+  align-items:center;padding:.65rem 0;border-bottom:1px solid rgba(255,255,255,.06);
+  font-size:.88rem;color:rgba(255,255,255,.72)}
+.cf-reseller-card .cf-tier-list li:last-child{border-bottom:none}
+.cf-reseller-card .cf-tier-list li strong{color:var(--cf-gold);
+  font-family:'Cormorant Garamond',Georgia,serif;font-size:1.1rem;font-weight:500}
+.cf-reseller-card hr{border-color:rgba(255,255,255,.07);margin:1.2rem 0}
+.cf-reseller-card p{font-size:.8rem;color:rgba(255,255,255,.45);line-height:1.6}
+
+/* ═══════════════════════════════════════════════ TESTIMONIALS */
+.cf-testimonials{background:var(--cf-cream)}
+.cf-testimonial{background:#fff;border-radius:3px;padding:2rem;
+  box-shadow:var(--cf-shadow);height:100%;display:flex;flex-direction:column}
+.cf-testimonial__stars{color:var(--cf-gold);font-size:.8rem;letter-spacing:.1em;margin-bottom:.9rem}
+.cf-testimonial__text{font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:1.08rem;font-style:italic;color:var(--cf-navy);line-height:1.55;
+  flex-grow:1;margin-bottom:1.4rem}
+.cf-testimonial__author{display:flex;align-items:center;gap:.75rem}
+.cf-testimonial__avatar{width:38px;height:38px;border-radius:50%;
+  background:var(--cf-navy);color:var(--cf-gold);display:flex;align-items:center;
+  justify-content:center;font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:1rem;font-weight:500;flex-shrink:0}
+.cf-testimonial__author strong{display:block;font-size:.85rem;color:var(--cf-navy)}
+.cf-testimonial__author span{font-size:.74rem;color:var(--cf-stone)}
+
+/* ═══════════════════════════════════════════════ FOOTER */
+.cf-footer{background:var(--cf-dark);color:rgba(255,255,255,.6)}
+.cf-newsletter{background:var(--cf-navy);padding:3.5rem 0}
+.cf-newsletter h3{font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:1.75rem;font-weight:400;color:#fff;margin-bottom:.4rem}
+.cf-newsletter p{color:rgba(255,255,255,.55);font-size:.88rem}
+.cf-newsletter-form{display:flex;max-width:460px}
+.cf-newsletter-form input{flex-grow:1;padding:.72rem 1.1rem;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);
+  border-right:none;border-radius:2px 0 0 2px;color:#fff;font-size:.9rem;
+  outline:none;font-family:'Inter',sans-serif}
+.cf-newsletter-form input::placeholder{color:rgba(255,255,255,.32)}
+.cf-newsletter-form input:focus{border-color:var(--cf-gold)}
+.cf-newsletter-form button{padding:.72rem 1.4rem;background:var(--cf-gold);
+  border:1px solid var(--cf-gold);border-radius:0 2px 2px 0;color:#fff;
+  font-family:'Space Grotesk',sans-serif;font-size:.76rem;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;cursor:pointer;
+  transition:all var(--cf-transition);white-space:nowrap}
+.cf-newsletter-form button:hover{background:var(--cf-gold-lt)}
+.cf-footer__main{padding:4.5rem 0 2.5rem;border-bottom:1px solid rgba(255,255,255,.06)}
+.cf-logo-footer{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.45rem;
+  font-weight:400;letter-spacing:.13em;color:#fff;text-transform:uppercase;margin-bottom:.9rem;display:block}
+.cf-logo-footer span{color:var(--cf-gold);font-weight:600}
+.cf-footer__socials{display:flex;gap:.4rem;margin-top:1rem}
+.cf-footer__socials a{width:32px;height:32px;border:1px solid rgba(255,255,255,.12);
+  border-radius:2px;display:flex;align-items:center;justify-content:center;
+  color:rgba(255,255,255,.45);font-size:.82rem;transition:all var(--cf-transition)}
+.cf-footer__socials a:hover{border-color:var(--cf-gold);color:var(--cf-gold)}
+.cf-footer__col-title{font-family:'Space Grotesk',sans-serif;font-size:.68rem;
+  font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(255,255,255,.88);margin-bottom:1.1rem;position:relative;padding-bottom:.55rem}
+.cf-footer__col-title::after{content:'';position:absolute;bottom:0;left:0;
+  width:22px;height:1.5px;background:var(--cf-gold)}
+.cf-footer__links{list-style:none}
+.cf-footer__links li{margin-bottom:.4rem}
+.cf-footer__links a{font-size:.82rem;color:rgba(255,255,255,.48);
+  transition:all var(--cf-transition)}
+.cf-footer__links a:hover{color:var(--cf-gold-lt);padding-left:4px}
+.cf-contact-item{display:flex;gap:.65rem;margin-bottom:.75rem;font-size:.82rem}
+.cf-contact-item i{color:var(--cf-gold);flex-shrink:0;margin-top:.15rem;font-size:.82rem}
+.cf-footer__bottom{padding:1.3rem 0;display:flex;align-items:center;
+  justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+.cf-footer__bottom p{font-size:.76rem;color:rgba(255,255,255,.28)}
+.cf-footer__legal{display:flex;gap:1.2rem}
+.cf-footer__legal a{font-size:.74rem;color:rgba(255,255,255,.28);transition:color var(--cf-transition)}
+.cf-footer__legal a:hover{color:var(--cf-gold-lt)}
+
+/* ═══════════════════════════════════════════════ BADGE cert */
+.cf-cert{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+  border-radius:3px;padding:.28rem .6rem;font-size:.68rem;
+  color:rgba(255,255,255,.4);font-family:'Space Grotesk',sans-serif;letter-spacing:.06em}
+
+/* ═══════════════════════════════════════════════ SCROLL TOP */
+.cf-scroll-top{position:fixed;bottom:1.8rem;right:1.8rem;width:42px;height:42px;
+  background:var(--cf-navy);color:var(--cf-gold);border:none;border-radius:2px;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  box-shadow:0 4px 20px rgba(28,43,58,.4);font-size:1rem;
+  transition:all var(--cf-transition)}
+.cf-scroll-top:hover{background:var(--cf-gold);color:#fff}
+
+/* ═══════════════════════════════════════════════ BANNER PARALLAX */
+.cf-banner-final{position:relative;padding:100px 0;background:var(--cf-navy);overflow:hidden}
+.cf-banner-final__lines{position:absolute;inset:0;opacity:.04;
+  background-image:repeating-linear-gradient(45deg,#B8943C 0,#B8943C 1px,transparent 0,transparent 50%);
+  background-size:20px 20px}
+.cf-banner-final__top{position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--cf-gold),transparent);opacity:.5}
+.cf-banner-final__bot{position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--cf-gold),transparent);opacity:.5}
+
+/* ═══════════════════════════════════════════════ ANNOTATION BARS */
+.cf-annotation{background:#1a1a2e;color:#7a8caa;font-family:'Space Grotesk',sans-serif;
+  font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;
+  padding:.5rem 1.5rem;display:flex;align-items:center;gap:.6rem;border-left:3px solid var(--cf-gold)}
+.cf-annotation i{color:var(--cf-gold)}
+</style>
+</head>
+<body>
+
+<!-- ANNOTATION: HEADER -->
+<div class="cf-annotation"><i class="fa fa-info-circle"></i> COMPONENTE: Header sticky — scuro, con dropdown e badge rivenditore</div>
+
+<!-- ═══ HEADER ═══════════════════════════════════════════════════ -->
+<header class="cf-header">
+  <div class="cf-header__inner">
+    <a href="#" style="text-decoration:none">
+      <span class="cf-logo-text">Casa<span>folino</span></span>
+    </a>
+    <nav>
+      <ul class="cf-nav" style="list-style:none;display:flex;gap:0">
+        <li><a href="#collections" class="active">Collezioni</a></li>
+        <li><a href="#">Ambienti</a></li>
+        <li><a href="#">Il Brand</a></li>
+        <li><a href="#reseller">Rivenditori</a></li>
+        <li><a href="#">Contatti</a></li>
+      </ul>
+    </nav>
+    <div class="cf-header__actions">
+      <button class="cf-icon-btn" aria-label="Cerca"><i class="fa fa-search"></i></button>
+      <button class="cf-icon-btn" aria-label="Account">
+        <i class="fa fa-user-o"></i>
+      </button>
+      <button class="cf-icon-btn" aria-label="Carrello" style="position:relative">
+        <i class="fa fa-shopping-bag"></i>
+        <span style="position:absolute;top:5px;right:5px;width:14px;height:14px;
+          background:var(--cf-gold);color:#fff;border-radius:50%;font-size:.55rem;
+          font-weight:700;display:flex;align-items:center;justify-content:center;
+          font-family:'Inter',sans-serif">2</span>
+      </button>
+      <button class="cf-header__cta ms-2">Diventa Rivenditore</button>
+    </div>
+  </div>
+</header>
+
+<!-- ANNOTATION: HERO -->
+<div class="cf-annotation"><i class="fa fa-info-circle"></i> SEZIONE: Hero — full viewport, titolo serif, doppio CTA</div>
+
+<!-- ═══ HERO ══════════════════════════════════════════════════════ -->
+<section class="cf-hero">
+  <div class="cf-hero__bg"></div>
+  <!-- Pattern geometrico decorativo -->
+  <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:.04" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="geo" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse">
+        <path d="M0 40 L40 0 L80 40 L40 80 Z" fill="none" stroke="#B8943C" stroke-width="0.8"/>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#geo)"/>
+  </svg>
+  <div class="container">
+    <div class="cf-hero__content">
+      <div class="cf-hero__eyebrow">Design Artigianale Italiano</div>
+      <h1 class="cf-hero__title">
+        L'arte dell'abitare,<br/>
+        <em>su misura per te.</em>
+      </h1>
+      <p class="cf-hero__subtitle">
+        Cucine, soggiorni e camere di altissima qualità.
+        Materiali selezionati, lavorazione artigianale, design che attraversa il tempo.
+      </p>
+      <div class="cf-hero__actions">
+        <a href="#collections" class="btn btn-gold btn-lg"><i class="fa fa-th-large me-2"></i>Esplora le Collezioni</a>
+        <a href="#reseller" class="btn btn-outline-light btn-lg">Programma Rivenditori</a>
+      </div>
+    </div>
+  </div>
+  <div class="cf-hero__scroll">
+    <span>Scorri</span>
+    <i class="fa fa-angle-down"></i>
+  </div>
+</section>
+
+<!-- ANNOTATION: VALUES -->
+<div class="cf-annotation"><i class="fa fa-info-circle"></i> SEZIONE: Brand values strip — sfondo navy, icone con hover animato</div>
+
+<!-- ═══ BRAND VALUES ══════════════════════════════════════════════ -->
+<section class="cf-values">
+  <div class="container">
+    <div class="row">
+      <div class="col-3">
+        <div class="cf-value-item">
+          <div class="cf-value-item__icon"><i class="fa fa-leaf"></i></div>
+          <div class="cf-value-item__title">Sostenibilità</div>
+          <div class="cf-value-item__text">Legni certificati FSC® e materiali eco-compatibili</div>
+        </div>
+      </div>
+      <div class="col-3">
+        <div class="cf-value-item">
+          <div class="cf-value-item__icon"><i class="fa fa-diamond"></i></div>
+          <div class="cf-value-item__title">Qualità</div>
+          <div class="cf-value-item__text">Processo produttivo certificato ISO 9001</div>
+        </div>
+      </div>
+      <div class="col-3">
+        <div class="cf-value-item">
+          <div class="cf-value-item__icon"><i class="fa fa-pencil-square-o"></i></div>
+          <div class="cf-value-item__title">Design</div>
+          <div class="cf-value-item__text">Progettazione personalizzata con i nostri designer</div>
+        </div>
+      </div>
+      <div class="col-3">
+        <div class="cf-value-item">
+          <div class="cf-value-item__icon"><i class="fa fa-headphones"></i></div>
+          <div class="cf-value-item__title">Supporto</div>
+          <div class="cf-value-item__text">Assistenza dedicata per rivenditori e clienti finali</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ANNOTATION: COLLECTIONS -->
+<div class="cf-annotation" id="collections"><i class="fa fa-info-circle"></i> SEZIONE: Griglia collezioni — card con overlay, hover zoom + reveal CTA</div>
+
+<!-- ═══ COLLEZIONI ════════════════════════════════════════════════ -->
+<section class="cf-section" style="background:var(--cf-warm-wh)">
+  <div class="container">
+    <div class="cf-section-title">
+      <span class="cf-label">Le nostre collezioni</span>
+      <h2>Ambienti pensati<br/>per ogni spazio</h2>
+      <p>Dalla cucina al soggiorno, dalla camera al bagno. Ogni ambiente è progettato per durare e stupire.</p>
+    </div>
+    <div class="row g-3" style="align-items:stretch">
+      <!-- Card grande: Cucine -->
+      <div class="col-6">
+        <a href="#" class="cf-collection-card" style="display:block">
+          <div class="cf-collection-card__img-wrap" style="aspect-ratio:4/5">
+            <div style="width:100%;height:100%;background:linear-gradient(160deg,#2a3d52 0%,#1C2B3A 50%,#0d1520 100%);display:flex;align-items:center;justify-content:center;min-height:380px">
+              <i class="fa fa-cutlery" style="font-size:5rem;color:rgba(184,148,60,.18)"></i>
+            </div>
+          </div>
+          <div class="cf-collection-card__overlay"></div>
+          <div class="cf-collection-card__content">
+            <div class="cf-collection-card__label">Collezione 2024</div>
+            <div class="cf-collection-card__title">Cucine</div>
+            <div class="cf-collection-card__cta">Scopri <i class="fa fa-arrow-right"></i></div>
+          </div>
+        </a>
+      </div>
+      <!-- Col destra: 2 card -->
+      <div class="col-6">
+        <div style="display:flex;flex-direction:column;gap:1rem;height:100%">
+          <a href="#" class="cf-collection-card" style="display:block;flex:1">
+            <div class="cf-collection-card__img-wrap" style="aspect-ratio:16/7">
+              <div style="width:100%;height:100%;background:linear-gradient(160deg,#2a3d52,#3a4d62);display:flex;align-items:center;justify-content:center;min-height:120px">
+                <i class="fa fa-television" style="font-size:3rem;color:rgba(184,148,60,.15)"></i>
+              </div>
+            </div>
+            <div class="cf-collection-card__overlay"></div>
+            <div class="cf-collection-card__content">
+              <div class="cf-collection-card__label">Collezione</div>
+              <div class="cf-collection-card__title">Soggiorni</div>
+              <div class="cf-collection-card__cta">Scopri <i class="fa fa-arrow-right"></i></div>
+            </div>
+          </a>
+          <div style="display:flex;gap:1rem;flex:1">
+            <a href="#" class="cf-collection-card" style="display:block;flex:1">
+              <div class="cf-collection-card__img-wrap" style="aspect-ratio:4/3">
+                <div style="width:100%;height:100%;background:linear-gradient(160deg,#3a3050,#251a35);display:flex;align-items:center;justify-content:center;min-height:100px">
+                  <i class="fa fa-bed" style="font-size:2.5rem;color:rgba(184,148,60,.15)"></i>
+                </div>
+              </div>
+              <div class="cf-collection-card__overlay"></div>
+              <div class="cf-collection-card__content">
+                <div class="cf-collection-card__label">Collezione</div>
+                <div class="cf-collection-card__title">Camere</div>
+                <div class="cf-collection-card__cta">Scopri <i class="fa fa-arrow-right"></i></div>
+              </div>
+            </a>
+            <a href="#" class="cf-collection-card" style="display:block;flex:1">
+              <div class="cf-collection-card__img-wrap" style="aspect-ratio:4/3">
+                <div style="width:100%;height:100%;background:linear-gradient(160deg,#1e3a30,#132820);display:flex;align-items:center;justify-content:center;min-height:100px">
+                  <i class="fa fa-briefcase" style="font-size:2.5rem;color:rgba(184,148,60,.15)"></i>
+                </div>
+              </div>
+              <div class="cf-collection-card__overlay"></div>
+              <div class="cf-collection-card__content">
+                <div class="cf-collection-card__label">Collezione</div>
+                <div class="cf-collection-card__title">Ufficio</div>
+                <div class="cf-collection-card__cta">Scopri <i class="fa fa-arrow-right"></i></div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-4">
+      <a href="#" class="btn btn-primary btn-lg">Vedi tutte le Collezioni</a>
+    </div>
+  </div>
+</section>
+
+<!-- ANNOTATION: ABOUT -->
+<div class="cf-annotation"><i class="fa fa-info-circle"></i> SEZIONE: Brand story — immagine + testo, citazione con border-left oro</div>
+
+<!-- ═══ BRAND STORY ═══════════════════════════════════════════════ -->
+<section class="cf-section cf-about">
+  <div class="container">
+    <div class="row align-items-center gy-5">
+      <div class="col-6">
+        <div class="cf-about__media">
+          <div style="width:100%;min-height:460px;background:linear-gradient(135deg,#E5DDD0,#D4C8B8);border-radius:3px;display:flex;align-items:center;justify-content:center;position:relative">
+            <i class="fa fa-home" style="font-size:6rem;color:rgba(28,43,58,.12)"></i>
+            <!-- Anno fondazione overlay -->
+            <div style="position:absolute;bottom:2rem;right:2rem;background:var(--cf-navy);padding:1.1rem 1.4rem;border-radius:3px;text-align:center">
+              <div style="font-family:'Cormorant Garamond',Georgia,serif;font-size:2.2rem;font-weight:300;color:var(--cf-gold);line-height:1">2004</div>
+              <div style="font-family:'Space Grotesk',sans-serif;font-size:.6rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-top:.2rem">Anno di fondazione</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6">
+        <div class="cf-about__content">
+          <span class="cf-label">La nostra storia</span>
+          <h2 class="mt-2">Vent'anni di<br/>artigianato italiano</h2>
+          <hr class="cf-divider mt-3">
+          <blockquote class="cf-quote">
+            "Ogni pezzo che esce dal nostro laboratorio porta con sé l'identità di chi lo abiterà."
+          </blockquote>
+          <p style="color:#5a5550;font-size:.93rem;line-height:1.75">
+            Nati a Vicenza nel 2004, abbiamo costruito la nostra reputazione sulla qualità dei
+            materiali e sulla cura del dettaglio. Oggi lavoriamo con oltre 120 rivenditori
+            selezionati in tutta Italia, portando il design italiano nelle case di migliaia di famiglie.
+          </p>
+          <div class="mt-4" style="display:flex;gap:1rem">
+            <a href="#" class="btn btn-primary">Il nostro brand</a>
+            <a href="#" class="btn btn-secondary">Contattaci</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ANNOTATION: STATS -->
+<div class="cf-annotation"><i class="fa fa-info-circle"></i> SEZIONE: Statistiche — cifre serif in oro su navy</div>
+
+<!-- ═══ STATISTICHE ═══════════════════════════════════════════════ -->
+<section class="cf-stats">
+  <div class="container">
+    <div class="row">
+      <div class="col-3"><div class="cf-stat"><div class="cf-stat__number">20<sup>+</sup></div><div class="cf-stat__label">Anni di esperienza</div></div></div>
+      <div class="col-3 stats-sep"><div class="cf-stat"><div class="cf-stat__number">120<sup>+</sup></div><div class="cf-stat__label">Rivenditori attivi</div></div></div>
+      <div class="col-3 stats-sep"><div class="cf-stat"><div class="cf-stat__number">8.500<sup>+</sup></div><div class="cf-stat__label">Progetti realizzati</div></div></div>
+      <div class="col-3 stats-sep"><div class="cf-stat"><div class="cf-stat__number">15<sup>+</sup></div><div class="cf-stat__label">Paesi di distribuzione</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ANNOTATION: RESELLER CTA -->
+<div class="cf-annotation" id="reseller"><i class="fa fa-info-circle"></i> SEZIONE: Reseller CTA — sfondo scuro, griglia vantaggi + card tier con sconti</div>
+
+<!-- ═══ RESELLER CTA ══════════════════════════════════════════════ -->
+<section class="cf-reseller-cta">
+  <div class="cf-reseller-cta__pattern"></div>
+  <div class="cf-reseller-cta__top-line"></div>
+  <div class="container" style="position:relative;z-index:1">
+    <div class="row align-items-center gy-5">
+      <div class="col-7">
+        <span class="cf-label">Programma Rivenditori</span>
+        <h2 class="cf-reseller-cta__title">
+          Entra nel network<br/>dei <em>rivenditori Casafolino.</em>
+        </h2>
+        <p class="cf-reseller-cta__text">
+          Offriamo sconti esclusivi, listini dedicati, materiali di supporto e un account
+          manager personale. Il tutto gestito direttamente dal nostro portale digitale.
+        </p>
+        <ul class="cf-benefits">
+          <li><i class="fa fa-check-circle"></i>Sconti riservati fino al 40% sul listino pubblico</li>
+          <li><i class="fa fa-check-circle"></i>Listini aggiornati in tempo reale sul portale B2B</li>
+          <li><i class="fa fa-check-circle"></i>Campionature e materiali promozionali gratuiti</li>
+          <li><i class="fa fa-check-circle"></i>Supporto tecnico e formazione prodotto continua</li>
+          <li><i class="fa fa-check-circle"></i>Account manager dedicato per ogni rivenditore</li>
+        </ul>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap">
+          <a href="#" class="btn btn-gold btn-lg"><i class="fa fa-user-plus me-2"></i>Iscriviti al programma</a>
+          <a href="#" class="btn btn-outline-light btn-lg">Scopri i vantaggi</a>
+        </div>
+      </div>
+      <div class="col-5">
+        <div class="cf-reseller-card">
+          <span class="cf-label">Tier di partnership</span>
+          <ul class="cf-tier-list">
+            <li>
+              <span><i class="fa fa-circle me-1" style="color:#8C8478;font-size:.55rem"></i> Silver (0–50K €/anno)</span>
+              <strong>–20%</strong>
+            </li>
+            <li>
+              <span><i class="fa fa-circle me-1" style="color:#B8943C;font-size:.55rem"></i> Gold (50K–150K €/anno)</span>
+              <strong>–30%</strong>
+            </li>
+            <li>
+              <span><i class="fa fa-circle me-1" style="color:#D4AF6A;font-size:.55rem"></i> Platinum (+150K €/anno)</span>
+              <strong>–40%</strong>
+            </li>
+          </ul>
+          <hr>
+          <p>I tier vengono rivalutati automaticamente ogni trimestre in base al fatturato. Nessun costo di iscrizione.</p>
+          <a href="#" class="btn btn-gold" style="width:100%;justify-content:center;margin-top:1rem;font-size:.78rem">
+            Registrati ora — È gratuito
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ANNOTATION: TESTIMONIALS -->
+<div class="cf-annotation"><i class="fa fa-info-circle"></i> SEZIONE: Testimonianze — card bianche, citazione serif in corsivo</div>
+
+<!-- ═══ TESTIMONIANZE ═════════════════════════════════════════════ -->
+<section class="cf-section cf-testimonials">
+  <div class="container">
+    <div class="cf-section-title">
+      <span class="cf-label">Cosa dicono i rivenditori</span>
+      <h2>La fiducia è il nostro<br/>miglior prodotto</h2>
+    </div>
+    <div class="row gy-4">
+      <div class="col-4">
+        <div class="cf-testimonial">
+          <div class="cf-testimonial__stars">★★★★★</div>
+          <div class="cf-testimonial__text">"Da quando lavoriamo con Casafolino le nostre vendite nel segmento premium sono cresciute del 35%. Qualità e servizio impeccabili."</div>
+          <div class="cf-testimonial__author">
+            <div class="cf-testimonial__avatar">MR</div>
+            <div><strong>Marco Rossi</strong><span>Arredamenti Rossi, Milano</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-4">
+        <div class="cf-testimonial">
+          <div class="cf-testimonial__stars">★★★★★</div>
+          <div class="cf-testimonial__text">"Il portale rivenditori è semplicissimo da usare. In pochi clic ho i listini aggiornati e lo stato di ogni ordine. Finalmente un produttore digitale."</div>
+          <div class="cf-testimonial__author">
+            <div class="cf-testimonial__avatar">SF</div>
+            <div><strong>Sara Ferrari</strong><span>Interior Studio Ferrari, Bologna</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-4">
+        <div class="cf-testimonial">
+          <div class="cf-testimonial__stars">★★★★★</div>
+          <div class="cf-testimonial__text">"Le cucine Casafolino sono il prodotto di punta del nostro showroom. I clienti le scelgono non solo per il design, ma per la solidità costruttiva."</div>
+          <div class="cf-testimonial__author">
+            <div class="cf-testimonial__avatar">LP</div>
+            <div><strong>Luca Pellegrini</strong><span>Pellegrini Arredo, Torino</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ANNOTATION: FINAL BANNER -->
+<div class="cf-annotation"><i class="fa fa-info-circle"></i> SEZIONE: Banner finale — pattern diagonale, doppio CTA centrato</div>
+
+<!-- ═══ BANNER FINALE ═════════════════════════════════════════════ -->
+<section class="cf-banner-final">
+  <div class="cf-banner-final__lines"></div>
+  <div class="cf-banner-final__top"></div>
+  <div class="cf-banner-final__bot"></div>
+  <div class="container text-center" style="position:relative;z-index:1">
+    <span class="cf-label">Inizia oggi</span>
+    <h2 style="font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(1.8rem,4vw,3rem);font-weight:300;color:#fff;margin:.8rem 0 1.2rem">
+      Porta Casafolino nel tuo showroom.
+    </h2>
+    <p style="color:rgba(255,255,255,.58);font-size:1rem;max-width:460px;margin:0 auto 2rem;line-height:1.75;font-weight:300">
+      Registrazione gratuita. Approvazione in 48 ore lavorative. Accesso immediato al portale B2B.
+    </p>
+    <div style="display:flex;justify-content:center;gap:1rem;flex-wrap:wrap">
+      <a href="#" class="btn btn-gold btn-lg">Diventa Rivenditore</a>
+      <a href="#" class="btn btn-outline-light btn-lg">Esplora il Catalogo</a>
+    </div>
+  </div>
+</section>
+
+<!-- ANNOTATION: NEWSLETTER + FOOTER -->
+<div class="cf-annotation"><i class="fa fa-info-circle"></i> COMPONENTE: Footer — newsletter strip + 4 colonne + bottom bar legale</div>
+
+<!-- ═══ NEWSLETTER ════════════════════════════════════════════════ -->
+<div class="cf-newsletter">
+  <div class="container">
+    <div class="row align-items-center gy-4">
+      <div class="col-5">
+        <h3>Rimani aggiornato</h3>
+        <p>Novità di prodotto, tendenze e offerte riservate ai professionisti.</p>
+      </div>
+      <div class="col-7">
+        <div class="cf-newsletter-form">
+          <input type="email" placeholder="La tua email professionale"/>
+          <button type="button">Iscriviti</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ FOOTER ════════════════════════════════════════════════════ -->
+<footer class="cf-footer">
+  <div class="cf-footer__main">
+    <div class="container">
+      <div class="row gy-5">
+        <div class="col-4">
+          <span class="cf-logo-footer">Casa<span>folino</span></span>
+          <p style="font-size:.83rem;line-height:1.7;max-width:270px">
+            Dal 2004, arredi e cucine di qualità artigianale italiana. Materiali selezionati, design senza tempo.
+          </p>
+          <div class="cf-footer__socials">
+            <a href="#" aria-label="Instagram"><i class="fa fa-instagram"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fa fa-facebook"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fa fa-linkedin"></i></a>
+            <a href="#" aria-label="Pinterest"><i class="fa fa-pinterest"></i></a>
+          </div>
+        </div>
+        <div class="col-2">
+          <h6 class="cf-footer__col-title">Collezioni</h6>
+          <ul class="cf-footer__links">
+            <li><a href="#">Cucine</a></li>
+            <li><a href="#">Soggiorni</a></li>
+            <li><a href="#">Camere</a></li>
+            <li><a href="#">Bagni</a></li>
+            <li><a href="#">Ufficio</a></li>
+            <li><a href="#">Outdoor</a></li>
+          </ul>
+        </div>
+        <div class="col-2">
+          <h6 class="cf-footer__col-title">Rivenditori</h6>
+          <ul class="cf-footer__links">
+            <li><a href="#">Programma</a></li>
+            <li><a href="#">Iscriviti</a></li>
+            <li><a href="#">Dashboard</a></li>
+            <li><a href="#">Catalogo B2B</a></li>
+            <li><a href="#">Listini</a></li>
+            <li><a href="#">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="col-4">
+          <h6 class="cf-footer__col-title">Contatti</h6>
+          <div class="cf-contact-item"><i class="fa fa-map-marker"></i><span>Via dell'Artigianato, 12<br/>36100 Vicenza (VI)</span></div>
+          <div class="cf-contact-item"><i class="fa fa-phone"></i><span>+39 0444 123 456</span></div>
+          <div class="cf-contact-item"><i class="fa fa-envelope-o"></i><span>info@casafolino.it</span></div>
+          <div class="cf-contact-item"><i class="fa fa-clock-o"></i><span>Lun–Ven 08:30–18:00 · Sab 09:00–13:00</span></div>
+          <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem">
+            <span class="cf-cert">ISO 9001</span>
+            <span class="cf-cert">FSC®</span>
+            <span class="cf-cert">Made in Italy</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="cf-footer__bottom">
+      <p>© 2025 Casafolino S.r.l. — P.IVA 03456789012 — Tutti i diritti riservati</p>
+      <div class="cf-footer__legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Cookie Policy</a>
+        <a href="#">Termini di Servizio</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Scroll to top -->
+<button class="cf-scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="fa fa-angle-up"></i>
+</button>
+
+<script>
+(function(){
+  var btn = document.getElementById('scrollTop');
+  window.addEventListener('scroll', function(){
+    btn.style.opacity = window.scrollY > 300 ? '1' : '0';
+    btn.style.transform = window.scrollY > 300 ? 'translateY(0)' : 'translateY(12px)';
+  }, {passive:true});
+})();
+</script>
+</body>
+</html>
