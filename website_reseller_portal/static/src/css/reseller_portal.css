@@ -1,0 +1,335 @@
+/* ==========================================================================
+   Casafolino - Website Reseller Portal
+   Odoo 18 Compatible Styles
+   ========================================================================== */
+
+/* ── Variabili CSS ──────────────────────────────────────────────────────── */
+:root {
+    --reseller-primary:    #0066cc;
+    --reseller-dark:       #1a1a2e;
+    --reseller-accent:     #f5a623;
+    --reseller-success:    #28a745;
+    --reseller-warning:    #ffc107;
+    --reseller-light-bg:   #f8f9fa;
+    --reseller-border:     #dee2e6;
+    --reseller-radius:     10px;
+    --reseller-shadow:     0 4px 20px rgba(0, 0, 0, 0.08);
+    --reseller-shadow-lg:  0 8px 40px rgba(0, 0, 0, 0.12);
+}
+
+/* ── Layout Generale ────────────────────────────────────────────────────── */
+.reseller-portal {
+    min-height: 60vh;
+}
+
+/* ── Hero Section ───────────────────────────────────────────────────────── */
+.reseller-hero {
+    background: linear-gradient(135deg, var(--reseller-dark) 0%, #16213e 60%, #0f3460 100%);
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+}
+
+.reseller-hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(0, 102, 204, 0.15) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.reseller-hero h1 {
+    color: #fff;
+}
+
+.reseller-hero .lead {
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.reseller-hero-icon {
+    color: var(--reseller-accent);
+}
+
+/* ── Benefit Items nel Hero ─────────────────────────────────────────────── */
+.benefit-item {
+    color: rgba(255, 255, 255, 0.9);
+    min-width: 90px;
+    transition: transform 0.2s ease;
+}
+
+.benefit-item:hover {
+    transform: translateY(-4px);
+}
+
+.benefit-item .fa {
+    color: var(--reseller-accent);
+}
+
+/* ── Form Card ──────────────────────────────────────────────────────────── */
+.reseller-form-card {
+    border: none;
+    border-radius: var(--reseller-radius);
+    box-shadow: var(--reseller-shadow-lg);
+}
+
+/* ── Sezioni del Form ───────────────────────────────────────────────────── */
+.form-section {
+    border-top: 1px solid var(--reseller-border);
+    padding-top: 1.25rem;
+}
+
+.form-section:first-child {
+    border-top: none;
+    padding-top: 0;
+}
+
+.form-section-title {
+    color: #6c757d;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+}
+
+/* ── Submit Button ──────────────────────────────────────────────────────── */
+.reseller-submit-btn {
+    background: linear-gradient(135deg, var(--reseller-primary) 0%, #004499 100%);
+    border: none;
+    padding: 14px 24px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 102, 204, 0.3);
+}
+
+.reseller-submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 102, 204, 0.4);
+    background: linear-gradient(135deg, #0077ee 0%, #0055bb 100%);
+}
+
+.reseller-submit-btn:active {
+    transform: translateY(0);
+}
+
+/* ── Pagina Grazie ──────────────────────────────────────────────────────── */
+.reseller-thankyou {
+    background: var(--reseller-light-bg);
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+}
+
+.reseller-success-icon {
+    animation: bounceIn 0.8s ease;
+}
+
+@keyframes bounceIn {
+    0%   { transform: scale(0.3); opacity: 0; }
+    50%  { transform: scale(1.05); opacity: 1; }
+    70%  { transform: scale(0.9); }
+    100% { transform: scale(1); }
+}
+
+/* Step indicator nella pagina thank you */
+.reseller-steps .step {
+    position: relative;
+}
+
+.step-number {
+    background: var(--reseller-primary);
+    color: #fff;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+/* ── Pagina Pending ─────────────────────────────────────────────────────── */
+.reseller-pending,
+.reseller-rejected {
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+}
+
+/* ── Dashboard Rivenditore ──────────────────────────────────────────────── */
+.reseller-dashboard-hero {
+    background: linear-gradient(135deg, var(--reseller-dark) 0%, #16213e 100%);
+    color: #fff;
+}
+
+.reseller-avatar {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--reseller-accent);
+}
+
+/* ── Cards Dashboard ────────────────────────────────────────────────────── */
+.reseller-info-card {
+    border: 1px solid var(--reseller-border);
+    border-radius: var(--reseller-radius);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+    box-shadow: var(--reseller-shadow);
+}
+
+.reseller-info-card:hover {
+    box-shadow: var(--reseller-shadow-lg);
+    transform: translateY(-2px);
+}
+
+.reseller-card-icon {
+    background: rgba(0, 102, 204, 0.08);
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+.reseller-support-card {
+    border: 1px solid rgba(0, 102, 204, 0.2);
+    background: rgba(0, 102, 204, 0.03);
+    border-radius: var(--reseller-radius);
+}
+
+/* ── Gate Prezzi: Stile nel negozio ─────────────────────────────────────── */
+.reseller-price-gate {
+    padding: 4px 0;
+}
+
+.reseller-price-locked {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.reseller-price-btn {
+    font-size: 0.78rem;
+    padding: 4px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+/* ── Badge Prezzo Rivenditore ───────────────────────────────────────────── */
+.reseller-price-badge .badge {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    padding: 3px 8px;
+    border-radius: 10px;
+}
+
+/* ── Banner Shop ────────────────────────────────────────────────────────── */
+.reseller-shop-banner {
+    background: linear-gradient(135deg, rgba(0, 102, 204, 0.06) 0%, rgba(0, 102, 204, 0.02) 100%);
+    border: 1px solid rgba(0, 102, 204, 0.2);
+    border-radius: var(--reseller-radius);
+    color: #1a1a2e;
+}
+
+.reseller-shop-banner-approved {
+    background: rgba(40, 167, 69, 0.06);
+    border: 1px solid rgba(40, 167, 69, 0.3);
+    border-radius: var(--reseller-radius);
+}
+
+/* ── Gate nel Dettaglio Prodotto ─────────────────────────────────────────── */
+.reseller-product-gate {
+    background: rgba(0, 102, 204, 0.04);
+    border: 1px solid rgba(0, 102, 204, 0.15);
+    border-radius: 8px;
+}
+
+.reseller-pending-gate {
+    background: rgba(255, 193, 7, 0.06);
+    border-color: rgba(255, 193, 7, 0.3);
+}
+
+/* ── CTA Button nel prodotto ─────────────────────────────────────────────── */
+.reseller-cta-btn {
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(0, 102, 204, 0.2);
+}
+
+.reseller-cta-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(0, 102, 204, 0.3);
+}
+
+/* ── Responsive ─────────────────────────────────────────────────────────── */
+@media (max-width: 767.98px) {
+    .reseller-hero {
+        padding-top: 2rem !important;
+        padding-bottom: 2rem !important;
+    }
+
+    .reseller-benefits {
+        gap: 1rem !important;
+    }
+
+    .benefit-item {
+        min-width: 70px;
+    }
+
+    .reseller-form-card .card-body {
+        padding: 1.5rem !important;
+    }
+
+    .reseller-shop-banner {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.75rem;
+    }
+
+    .reseller-shop-banner .ms-3,
+    .reseller-shop-banner .ms-auto {
+        margin-left: 0 !important;
+    }
+}
+
+/* ── Loading State per il Submit ─────────────────────────────────────────── */
+.reseller-registration-form.submitting .reseller-submit-btn {
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+.reseller-registration-form.submitting .reseller-submit-btn::after {
+    content: '';
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    margin-left: 8px;
+    vertical-align: middle;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}

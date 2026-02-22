@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ════════════════════════════════════════════════════════════════════
+         EMAIL: Notifica admin - Nuova richiesta rivenditore
+         ════════════════════════════════════════════════════════════════════ -->
+    <record id="mail_template_reseller_new_application" model="mail.template">
+        <field name="name">Rivenditore: Nuova Richiesta di Registrazione</field>
+        <field name="model_id" ref="model_reseller_application"/>
+        <field name="subject">
+            Nuova richiesta rivenditore: {{ object.company_name }}
+        </field>
+        <field name="email_to">{{ (object.website_id.user_id.email or '') }}</field>
+        <field name="email_from">{{ (object.website_id.user_id.email or user.email) }}</field>
+        <field name="body_html"><![CDATA[
+<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #333;">
+
+    <div style="background: #1a1a2e; color: #fff; padding: 24px; border-radius: 8px 8px 0 0;">
+        <h1 style="margin: 0; font-size: 22px;">
+            🏪 Nuova Richiesta Rivenditore
+        </h1>
+    </div>
+
+    <div style="background: #f8f9fa; padding: 24px; border-radius: 0 0 8px 8px; border: 1px solid #dee2e6; border-top: none;">
+
+        <p>È arrivata una nuova richiesta di registrazione come rivenditore:</p>
+
+        <table style="width: 100%; border-collapse: collapse; margin: 16px 0;">
+            <tr style="background: #fff; border-bottom: 1px solid #dee2e6;">
+                <td style="padding: 10px 14px; font-weight: bold; color: #666; width: 35%;">Ragione Sociale</td>
+                <td style="padding: 10px 14px;"><strong>{{ object.company_name }}</strong></td>
+            </tr>
+            <tr style="background: #f8f9fa; border-bottom: 1px solid #dee2e6;">
+                <td style="padding: 10px 14px; font-weight: bold; color: #666;">Referente</td>
+                <td style="padding: 10px 14px;">{{ object.name }}</td>
+            </tr>
+            <tr style="background: #fff; border-bottom: 1px solid #dee2e6;">
+                <td style="padding: 10px 14px; font-weight: bold; color: #666;">Email</td>
+                <td style="padding: 10px 14px;">
+                    <a href="mailto:{{ object.email }}">{{ object.email }}</a>
+                </td>
+            </tr>
+            <tr style="background: #f8f9fa; border-bottom: 1px solid #dee2e6;">
+                <td style="padding: 10px 14px; font-weight: bold; color: #666;">Telefono</td>
+                <td style="padding: 10px 14px;">{{ object.phone or '-' }}</td>
+            </tr>
+            <tr style="background: #fff; border-bottom: 1px solid #dee2e6;">
+                <td style="padding: 10px 14px; font-weight: bold; color: #666;">P.IVA</td>
+                <td style="padding: 10px 14px;">{{ object.vat or '-' }}</td>
+            </tr>
+            <tr style="background: #f8f9fa; border-bottom: 1px solid #dee2e6;">
+                <td style="padding: 10px 14px; font-weight: bold; color: #666;">Città</td>
+                <td style="padding: 10px 14px;">{{ object.city or '-' }}, {{ object.country_id.name or '' }}</td>
+            </tr>
+            {% if object.notes %}
+            <tr style="background: #fff;">
+                <td style="padding: 10px 14px; font-weight: bold; color: #666; vertical-align: top;">Note</td>
+                <td style="padding: 10px 14px;">{{ object.notes }}</td>
+            </tr>
+            {% endif %}
+        </table>
+
+        <div style="text-align: center; margin-top: 24px;">
+            <a href="/odoo/website-reseller/{{ object.id }}"
+               style="background: #0066cc; color: #fff; padding: 12px 24px; border-radius: 6px; text-decoration: none; font-weight: bold; display: inline-block;">
+                ✅ Gestisci Richiesta nel Backend
+            </a>
+        </div>
+
+        <p style="margin-top: 24px; font-size: 12px; color: #999; text-align: center;">
+            Questa email è stata inviata automaticamente dal sistema di gestione rivenditori.
+        </p>
+    </div>
+</div>
+        ]]></field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+
+
+    <!-- ════════════════════════════════════════════════════════════════════
+         EMAIL: Rivenditore approvato
+         ════════════════════════════════════════════════════════════════════ -->
+    <record id="mail_template_reseller_approved" model="mail.template">
+        <field name="name">Rivenditore: Account Approvato</field>
+        <field name="model_id" ref="model_reseller_application"/>
+        <field name="subject">
+            🎉 Benvenuto! Il tuo account rivenditore è stato approvato
+        </field>
+        <field name="email_to">{{ object.email }}</field>
+        <field name="email_from">{{ (object.website_id.user_id.email or user.email) }}</field>
+        <field name="reply_to">{{ (object.website_id.user_id.email or user.email) }}</field>
+        <field name="body_html"><![CDATA[
+<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #333;">
+
+    <div style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: #fff; padding: 32px 24px; border-radius: 8px 8px 0 0; text-align: center;">
+        <div style="font-size: 48px; margin-bottom: 12px;">🏪</div>
+        <h1 style="margin: 0; font-size: 26px; font-weight: bold;">
+            Benvenuto nel Programma Rivenditori!
+        </h1>
+        <p style="margin: 8px 0 0; opacity: 0.8; font-size: 15px;">
+            La tua richiesta è stata approvata
+        </p>
+    </div>
+
+    <div style="background: #fff; padding: 32px 24px; border: 1px solid #dee2e6; border-top: none;">
+
+        <p style="font-size: 16px;">Gentile <strong>{{ object.name }}</strong>,</p>
+
+        <p>
+            Siamo lieti di comunicarti che la richiesta di registrazione per
+            <strong>{{ object.company_name }}</strong> come rivenditore autorizzato è stata approvata!
+        </p>
+
+        <!-- Box verde conferma -->
+        <div style="background: #d4edda; border: 1px solid #c3e6cb; border-radius: 8px; padding: 16px; margin: 24px 0;">
+            <p style="margin: 0; color: #155724;">
+                <strong>✅ Account Attivato</strong><br/>
+                Puoi ora accedere all'area riservata e visualizzare i prezzi dedicati ai rivenditori.
+            </p>
+        </div>
+
+        <!-- Istruzioni accesso -->
+        <h3 style="color: #0066cc; font-size: 16px; border-bottom: 2px solid #e9ecef; padding-bottom: 8px;">
+            Come accedere
+        </h3>
+        <ol style="line-height: 1.8; padding-left: 20px;">
+            <li>Riceverai a breve una seconda email con il link per impostare la tua password</li>
+            <li>Clicca sul link e imposta una password sicura</li>
+            <li>Accedi con la tua email: <strong>{{ object.email }}</strong></li>
+            <li>Visita il negozio: vedrai automaticamente i prezzi riservati ai rivenditori</li>
+        </ol>
+
+        <!-- Vantaggi -->
+        <h3 style="color: #0066cc; font-size: 16px; border-bottom: 2px solid #e9ecef; padding-bottom: 8px;">
+            I tuoi vantaggi come rivenditore
+        </h3>
+        <table style="width: 100%; border-collapse: collapse;">
+            <tr>
+                <td style="padding: 8px; text-align: center; width: 25%;">
+                    <div style="font-size: 28px;">🏷️</div>
+                    <div style="font-size: 12px; font-weight: bold; color: #555; margin-top: 4px;">Prezzi Riservati</div>
+                </td>
+                <td style="padding: 8px; text-align: center; width: 25%;">
+                    <div style="font-size: 28px;">📞</div>
+                    <div style="font-size: 12px; font-weight: bold; color: #555; margin-top: 4px;">Supporto Dedicato</div>
+                </td>
+                <td style="padding: 8px; text-align: center; width: 25%;">
+                    <div style="font-size: 28px;">📦</div>
+                    <div style="font-size: 12px; font-weight: bold; color: #555; margin-top: 4px;">Spedizioni Priority</div>
+                </td>
+                <td style="padding: 8px; text-align: center; width: 25%;">
+                    <div style="font-size: 28px;">📋</div>
+                    <div style="font-size: 12px; font-weight: bold; color: #555; margin-top: 4px;">Area Riservata</div>
+                </td>
+            </tr>
+        </table>
+
+        <div style="text-align: center; margin: 28px 0;">
+            <a href="/shop"
+               style="background: #0066cc; color: #fff; padding: 14px 32px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 16px; display: inline-block;">
+                🛒 Vai al Negozio con Prezzi Rivenditori
+            </a>
+        </div>
+
+        <hr style="border: none; border-top: 1px solid #dee2e6; margin: 24px 0;"/>
+
+        <p style="font-size: 13px; color: #666;">
+            Per qualsiasi domanda o assistenza, non esitare a contattarci:<br/>
+            <a href="/contactus" style="color: #0066cc;">Modulo di Contatto</a>
+        </p>
+
+        <p style="font-size: 14px;">
+            Cordiali saluti,<br/>
+            <strong>Il Team Casafolino</strong>
+        </p>
+    </div>
+
+    <div style="background: #f8f9fa; padding: 16px; border-radius: 0 0 8px 8px; text-align: center; border: 1px solid #dee2e6; border-top: none;">
+        <p style="margin: 0; font-size: 11px; color: #999;">
+            Hai ricevuto questa email perché hai inviato una richiesta di registrazione come rivenditore.
+        </p>
+    </div>
+</div>
+        ]]></field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+
+
+    <!-- ════════════════════════════════════════════════════════════════════
+         EMAIL: Richiesta rifiutata
+         ════════════════════════════════════════════════════════════════════ -->
+    <record id="mail_template_reseller_rejected" model="mail.template">
+        <field name="name">Rivenditore: Richiesta Non Approvata</field>
+        <field name="model_id" ref="model_reseller_application"/>
+        <field name="subject">
+            Aggiornamento sulla tua richiesta rivenditore - {{ object.company_name }}
+        </field>
+        <field name="email_to">{{ object.email }}</field>
+        <field name="email_from">{{ (object.website_id.user_id.email or user.email) }}</field>
+        <field name="reply_to">{{ (object.website_id.user_id.email or user.email) }}</field>
+        <field name="body_html"><![CDATA[
+<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #333;">
+
+    <div style="background: #1a1a2e; color: #fff; padding: 24px; border-radius: 8px 8px 0 0;">
+        <h1 style="margin: 0; font-size: 22px;">
+            Aggiornamento sulla tua richiesta
+        </h1>
+    </div>
+
+    <div style="background: #fff; padding: 32px 24px; border: 1px solid #dee2e6; border-top: none;">
+
+        <p>Gentile <strong>{{ object.name }}</strong>,</p>
+
+        <p>
+            Grazie per aver inviato la tua richiesta di registrazione come rivenditore
+            per <strong>{{ object.company_name }}</strong>.
+        </p>
+
+        <p>
+            Dopo attenta valutazione, in questo momento non siamo in grado di
+            approvare la tua richiesta.
+        </p>
+
+        {% if object.rejection_reason %}
+        <div style="background: #fff3cd; border: 1px solid #ffc107; border-radius: 8px; padding: 16px; margin: 20px 0;">
+            <strong>Motivazione:</strong>
+            <p style="margin: 8px 0 0; color: #664d03;">{{ object.rejection_reason }}</p>
+        </div>
+        {% endif %}
+
+        <p>
+            Se ritieni che ci siano ulteriori informazioni che possano cambiare la
+            valutazione, ti invitiamo a contattarci direttamente.
+        </p>
+
+        <div style="text-align: center; margin: 24px 0;">
+            <a href="/contactus"
+               style="background: #0066cc; color: #fff; padding: 12px 24px; border-radius: 6px; text-decoration: none; font-weight: bold; display: inline-block;">
+                ✉️ Contattaci
+            </a>
+        </div>
+
+        <p style="font-size: 14px;">
+            Cordiali saluti,<br/>
+            <strong>Il Team Casafolino</strong>
+        </p>
+    </div>
+</div>
+        ]]></field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+
+</odoo>

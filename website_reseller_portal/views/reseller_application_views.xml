@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ── Vista Lista ──────────────────────────────────────────────────── -->
+    <record id="reseller_application_view_list" model="ir.ui.view">
+        <field name="name">reseller.application.list</field>
+        <field name="model">reseller.application</field>
+        <field name="arch" type="xml">
+            <list string="Richieste Rivenditori"
+                  decoration-success="state == 'approved'"
+                  decoration-danger="state == 'rejected'"
+                  decoration-warning="state == 'draft'">
+                <field name="create_date" string="Data Richiesta" widget="date"/>
+                <field name="company_name"/>
+                <field name="name" string="Referente"/>
+                <field name="email"/>
+                <field name="phone"/>
+                <field name="city"/>
+                <field name="country_id"/>
+                <field name="pricelist_id"/>
+                <field name="state"
+                       widget="badge"
+                       decoration-success="state == 'approved'"
+                       decoration-danger="state == 'rejected'"
+                       decoration-warning="state == 'draft'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ── Vista Form ───────────────────────────────────────────────────── -->
+    <record id="reseller_application_view_form" model="ir.ui.view">
+        <field name="name">reseller.application.form</field>
+        <field name="model">reseller.application</field>
+        <field name="arch" type="xml">
+            <form string="Richiesta Rivenditore">
+                <header>
+                    <button name="action_approve"
+                            string="Approva"
+                            type="object"
+                            class="btn-success"
+                            invisible="state != 'draft'"
+                            confirm="Sei sicuro di voler approvare questa richiesta? Verrà creato un account rivenditore e inviata l'email di benvenuto."/>
+                    <button name="action_reject"
+                            string="Rifiuta"
+                            type="object"
+                            class="btn-danger"
+                            invisible="state != 'draft'"/>
+                    <button name="action_reset_to_draft"
+                            string="Rimetti in Attesa"
+                            type="object"
+                            invisible="state != 'rejected'"/>
+                    <field name="state"
+                           widget="statusbar"
+                           statusbar_visible="draft,approved"/>
+                </header>
+
+                <sheet>
+                    <!-- Banner stato -->
+                    <div class="alert alert-success mb-3" role="alert"
+                         invisible="state != 'approved'">
+                        <i class="fa fa-check-circle me-2"/>
+                        <strong>Rivenditore Approvato.</strong>
+                        Il partner e l'utente portale sono stati creati.
+                    </div>
+                    <div class="alert alert-danger mb-3" role="alert"
+                         invisible="state != 'rejected'">
+                        <i class="fa fa-times-circle me-2"/>
+                        <strong>Richiesta Rifiutata.</strong>
+                        <span invisible="not rejection_reason">
+                            Motivo: <field name="rejection_reason" readonly="1" nolabel="1"/>
+                        </span>
+                    </div>
+
+                    <div class="oe_title">
+                        <h1>
+                            <field name="company_name"
+                                   placeholder="Ragione Sociale..."
+                                   readonly="state != 'draft'"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group string="Dati Referente">
+                            <field name="name" readonly="state != 'draft'"/>
+                            <field name="email" widget="email" readonly="state != 'draft'"/>
+                            <field name="phone" widget="phone" readonly="state != 'draft'"/>
+                        </group>
+                        <group string="Dati Azienda">
+                            <field name="vat" readonly="state != 'draft'"/>
+                            <field name="website_url" widget="url" readonly="state != 'draft'"/>
+                            <field name="pricelist_id"
+                                   options="{'no_create': True}"
+                                   help="Listino prezzi da assegnare al rivenditore"/>
+                        </group>
+                    </group>
+
+                    <group string="Indirizzo">
+                        <field name="street" readonly="state != 'draft'"/>
+                        <field name="zip" readonly="state != 'draft'"/>
+                        <field name="city" readonly="state != 'draft'"/>
+                        <field name="state_id" readonly="state != 'draft'"/>
+                        <field name="country_id" readonly="state != 'draft'"/>
+                    </group>
+
+                    <group string="Informazioni Aggiuntive">
+                        <field name="notes" readonly="state != 'draft'" widget="text" colspan="2"/>
+                        <field name="accept_terms" readonly="1"/>
+                        <field name="website_id" readonly="1"/>
+                        <field name="partner_id" readonly="1"
+                               invisible="not partner_id"/>
+                    </group>
+
+                    <!-- Chatter -->
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ── Vista Kanban ─────────────────────────────────────────────────── -->
+    <record id="reseller_application_view_kanban" model="ir.ui.view">
+        <field name="name">reseller.application.kanban</field>
+        <field name="model">reseller.application</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state"
+                    class="o_kanban_small_column"
+                    group_create="false">
+                <field name="state"/>
+                <field name="color"/>
+                <field name="email"/>
+                <field name="phone"/>
+                <field name="create_date"/>
+                <field name="pricelist_id"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div t-attf-class="oe_kanban_global_click o_kanban_record_has_image_fill">
+                            <div class="oe_kanban_content">
+                                <div class="o_kanban_record_top">
+                                    <div class="o_kanban_record_headings">
+                                        <strong class="o_kanban_record_title">
+                                            <field name="company_name"/>
+                                        </strong>
+                                        <small class="o_kanban_record_subtitle text-muted">
+                                            <field name="name"/>
+                                        </small>
+                                    </div>
+                                </div>
+                                <div class="o_kanban_record_body">
+                                    <div>
+                                        <i class="fa fa-envelope-o me-1 text-muted"/>
+                                        <field name="email"/>
+                                    </div>
+                                    <div t-if="record.phone.value">
+                                        <i class="fa fa-phone me-1 text-muted"/>
+                                        <field name="phone"/>
+                                    </div>
+                                    <div t-if="record.pricelist_id.value" class="mt-1">
+                                        <i class="fa fa-tag me-1 text-muted"/>
+                                        <field name="pricelist_id"/>
+                                    </div>
+                                </div>
+                                <div class="o_kanban_record_bottom">
+                                    <div class="oe_kanban_bottom_left text-muted">
+                                        <small>
+                                            <i class="fa fa-clock-o me-1"/>
+                                            <field name="create_date" widget="date"/>
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- ── Vista Ricerca ────────────────────────────────────────────────── -->
+    <record id="reseller_application_view_search" model="ir.ui.view">
+        <field name="name">reseller.application.search</field>
+        <field name="model">reseller.application</field>
+        <field name="arch" type="xml">
+            <search string="Cerca Richieste Rivenditori">
+                <field name="company_name" string="Ragione Sociale"/>
+                <field name="name" string="Referente"/>
+                <field name="email"/>
+                <field name="city"/>
+                <filter name="state_draft"
+                        string="In Attesa"
+                        domain="[('state','=','draft')]"/>
+                <filter name="state_approved"
+                        string="Approvati"
+                        domain="[('state','=','approved')]"/>
+                <filter name="state_rejected"
+                        string="Rifiutati"
+                        domain="[('state','=','rejected')]"/>
+                <separator/>
+                <group expand="0" string="Raggruppa per">
+                    <filter name="group_state"
+                            string="Stato"
+                            context="{'group_by': 'state'}"/>
+                    <filter name="group_country"
+                            string="Paese"
+                            context="{'group_by': 'country_id'}"/>
+                    <filter name="group_pricelist"
+                            string="Listino"
+                            context="{'group_by': 'pricelist_id'}"/>
+                    <filter name="group_date"
+                            string="Data Richiesta"
+                            context="{'group_by': 'create_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ── Azione Finestra ──────────────────────────────────────────────── -->
+    <record id="action_reseller_application" model="ir.actions.act_window">
+        <field name="name">Richieste Rivenditori</field>
+        <field name="res_model">reseller.application</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="context">{'search_default_state_draft': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Nessuna richiesta rivenditore
+            </p>
+            <p>
+                Le richieste di registrazione arriveranno qui quando i potenziali
+                rivenditori compileranno il form sul sito web.
+            </p>
+        </field>
+    </record>
+
+</odoo>

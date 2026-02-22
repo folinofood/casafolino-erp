@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ════════════════════════════════════════════════════════════════════
+         OVERRIDE PREZZI: website_sale.product_price
+         ────────────────────────────────────────────────────────────────────
+         Sostituisce il blocco prezzo con un gate per i non-rivenditori.
+         Per i rivenditori approvati mostra il prezzo normale (con listino).
+         ════════════════════════════════════════════════════════════════════ -->
+    <template id="product_price_reseller_gate"
+              name="Prezzo Rivenditore - Gate"
+              inherit_id="website_sale.product_price">
+
+        <xpath expr="//div[hasclass('product_price')]" position="replace">
+
+            <t t-set="user_partner" t-value="request.env.user.partner_id.sudo()"/>
+            <t t-set="is_public_user"  t-value="website.is_public_user()"/>
+            <t t-set="is_approved"
+               t-value="not is_public_user and user_partner.is_reseller and user_partner.reseller_state == 'approved'"/>
+            <t t-set="is_pending"
+               t-value="not is_public_user and user_partner.is_reseller and user_partner.reseller_state == 'draft'"/>
+
+            <!-- ── Rivenditore Approvato: mostra prezzo normale ── -->
+            <t t-if="is_approved">
+                <div class="product_price">
+                    <span class="oe_price oe_currency_value"
+                          t-out="combination_info.get('price')"
+                          t-options='{"widget": "monetary", "display_currency": website.currency_id}'/>
+                    <del t-if="combination_info.get('has_discounted_price')"
+                         class="me-1 small text-muted">
+                        <span class="oe_price oe_currency_value"
+                              t-out="combination_info.get('list_price')"
+                              t-options='{"widget": "monetary", "display_currency": website.currency_id}'/>
+                    </del>
+                    <span t-if="combination_info.get('has_discounted_price')"
+                          class="badge bg-danger-subtle text-danger ms-1 small">
+                        -<t t-out="round((1 - combination_info.get('price') / combination_info.get('list_price')) * 100, 0)"/>%
+                    </span>
+                    <div class="reseller-price-badge mt-1">
+                        <span class="badge bg-primary-subtle text-primary small">
+                            <i class="fa fa-tag me-1"/> Prezzo Rivenditore
+                        </span>
+                    </div>
+                </div>
+            </t>
+
+            <!-- ── Rivenditore in Attesa ── -->
+            <t t-elif="is_pending">
+                <div class="product_price reseller-price-gate">
+                    <div class="reseller-price-locked text-center py-2">
+                        <span class="badge bg-warning text-dark d-block mb-1">
+                            <i class="fa fa-hourglass-half me-1"/>
+                            Approvazione in corso
+                        </span>
+                        <small class="text-muted">
+                            Il prezzo sarà visibile dopo l'approvazione
+                        </small>
+                    </div>
+                </div>
+            </t>
+
+            <!-- ── Non loggato o non rivenditore ── -->
+            <t t-else="">
+                <div class="product_price reseller-price-gate">
+                    <div class="reseller-price-locked text-center py-2">
+                        <a href="/resellers/register"
+                           class="btn btn-sm btn-outline-primary reseller-price-btn"
+                           title="Registrati come rivenditore per vedere i prezzi">
+                            <i class="fa fa-lock me-1"/>
+                            Prezzo Riservato
+                        </a>
+                        <div class="mt-1">
+                            <small class="text-muted">
+                                <a href="/resellers/register" class="text-muted">
+                                    Diventa rivenditore
+                                </a>
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </t>
+
+        </xpath>
+    </template>
+
+
+    <!-- ════════════════════════════════════════════════════════════════════
+         OVERRIDE SHOP: Banner informativo rivenditori
+         ────────────────────────────────────────────────────────────────────
+         Aggiunge un banner nella pagina shop per invitare alla registrazione
+         ════════════════════════════════════════════════════════════════════ -->
+    <template id="shop_reseller_banner"
+              name="Shop - Banner Rivenditore"
+              inherit_id="website_sale.products">
+
+        <xpath expr="//div[hasclass('o_wsale_products_main_col')]" position="before">
+            <t t-set="user_partner" t-value="request.env.user.partner_id.sudo()"/>
+
+            <!-- Banner per utenti non registrati come rivenditori -->
+            <t t-if="website.is_public_user() or (not user_partner.is_reseller)">
+                <div class="alert reseller-shop-banner mb-4 d-flex align-items-center"
+                     role="alert">
+                    <div class="me-3 flex-shrink-0">
+                        <i class="fa fa-tag fa-2x text-primary"/>
+                    </div>
+                    <div class="flex-grow-1">
+                        <strong>Sei un rivenditore?</strong>
+                        Registrati per accedere ai prezzi riservati e ai vantaggi esclusivi.
+                    </div>
+                    <div class="ms-3 flex-shrink-0">
+                        <a href="/resellers/register" class="btn btn-primary btn-sm">
+                            <i class="fa fa-store me-1"/> Registrati
+                        </a>
+                    </div>
+                </div>
+            </t>
+
+            <!-- Banner per rivenditori approvati: conferma accesso ai prezzi -->
+            <t t-elif="user_partner.is_reseller and user_partner.reseller_state == 'approved'">
+                <div class="alert reseller-shop-banner-approved mb-4 d-flex align-items-center"
+                     role="alert">
+                    <div class="me-3 flex-shrink-0">
+                        <i class="fa fa-check-circle fa-2x text-success"/>
+                    </div>
+                    <div>
+                        <strong>Stai navigando con i prezzi riservati ai rivenditori.</strong>
+                        <span class="ms-2 text-muted small">
+                            Listino: <t t-out="user_partner.property_product_pricelist.name or 'Rivenditori'"/>
+                        </span>
+                    </div>
+                    <div class="ms-auto">
+                        <a href="/my/reseller" class="btn btn-sm btn-outline-success">
+                            <i class="fa fa-user me-1"/> Area Rivenditore
+                        </a>
+                    </div>
+                </div>
+            </t>
+        </xpath>
+    </template>
+
+
+    <!-- ════════════════════════════════════════════════════════════════════
+         OVERRIDE PRODOTTO: Sezione prezzo nel dettaglio prodotto
+         ════════════════════════════════════════════════════════════════════ -->
+    <template id="product_detail_reseller_info"
+              name="Dettaglio Prodotto - Info Rivenditore"
+              inherit_id="website_sale.product">
+
+        <!-- Aggiunge info dopo il blocco prezzo nella pagina prodotto -->
+        <xpath expr="//div[hasclass('css_editable_mode_hidden')]" position="after">
+            <t t-set="user_partner" t-value="request.env.user.partner_id.sudo()"/>
+
+            <!-- Gate per non-rivenditori: invito a registrarsi -->
+            <t t-if="website.is_public_user() or (not user_partner.is_reseller)">
+                <div class="reseller-product-gate mt-3 p-3 rounded">
+                    <div class="d-flex align-items-center">
+                        <i class="fa fa-lock text-primary me-2"/>
+                        <div>
+                            <strong>Prezzo Rivenditore</strong>
+                            <p class="mb-0 text-muted small">
+                                I prezzi riservati sono visibili solo ai rivenditori approvati.
+                                <a href="/resellers/register" class="fw-semibold">
+                                    Registrati come rivenditore →
+                                </a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </t>
+
+            <!-- Info per rivenditori in attesa -->
+            <t t-elif="user_partner.is_reseller and user_partner.reseller_state == 'draft'">
+                <div class="reseller-product-gate reseller-pending-gate mt-3 p-3 rounded">
+                    <div class="d-flex align-items-center">
+                        <i class="fa fa-hourglass-half text-warning me-2"/>
+                        <div>
+                            <strong>Richiesta in Valutazione</strong>
+                            <p class="mb-0 text-muted small">
+                                La tua richiesta di registrazione è in fase di approvazione.
+                                I prezzi riservati saranno visibili dopo l'approvazione.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </xpath>
+    </template>
+
+
+    <!-- ════════════════════════════════════════════════════════════════════
+         OVERRIDE CARRELLO: Avviso pricelist rivenditore
+         ════════════════════════════════════════════════════════════════════ -->
+    <template id="cart_reseller_info"
+              name="Carrello - Info Prezzi Rivenditore"
+              inherit_id="website_sale.cart">
+
+        <xpath expr="//div[hasclass('o_cart_summary')]" position="before">
+            <t t-set="user_partner" t-value="request.env.user.partner_id.sudo()"/>
+            <t t-if="user_partner.is_reseller and user_partner.reseller_state == 'approved'">
+                <div class="alert alert-success d-flex align-items-center mb-3" role="alert">
+                    <i class="fa fa-tag me-2"/>
+                    <div>
+                        I prezzi nel carrello riflettono il tuo listino rivenditore:
+                        <strong>
+                            <t t-out="user_partner.property_product_pricelist.name or 'Rivenditori'"/>
+                        </strong>
+                    </div>
+                </div>
+            </t>
+        </xpath>
+    </template>
+
+
+    <!-- ════════════════════════════════════════════════════════════════════
+         OVERRIDE PULSANTE "AGGIUNGI AL CARRELLO":
+         Blocca l'aggiunta se non è un rivenditore approvato
+         ════════════════════════════════════════════════════════════════════ -->
+    <template id="product_add_to_cart_reseller"
+              name="Aggiungi al Carrello - Gate Rivenditore"
+              inherit_id="website_sale.product">
+
+        <xpath expr="//t[@t-call='website_sale.add_to_cart_snippet']" position="replace">
+            <t t-set="user_partner" t-value="request.env.user.partner_id.sudo()"/>
+            <t t-set="is_approved_reseller"
+               t-value="not website.is_public_user() and user_partner.is_reseller and user_partner.reseller_state == 'approved'"/>
+
+            <t t-if="is_approved_reseller">
+                <!-- Rivenditore approvato: mostra il pulsante normale -->
+                <t t-call="website_sale.add_to_cart_snippet"/>
+            </t>
+            <t t-else="">
+                <!-- Tutti gli altri: pulsante disabilitato con tooltip -->
+                <div class="reseller-add-to-cart-gate mt-3">
+                    <a href="/resellers/register"
+                       class="btn btn-primary btn-lg w-100 reseller-cta-btn"
+                       t-if="website.is_public_user() or not user_partner.is_reseller">
+                        <i class="fa fa-store me-2"/>
+                        Registrati come Rivenditore per Acquistare
+                    </a>
+                    <button class="btn btn-warning btn-lg w-100 disabled" disabled="disabled"
+                            t-elif="user_partner.reseller_state == 'draft'">
+                        <i class="fa fa-hourglass-half me-2"/>
+                        In Attesa di Approvazione...
+                    </button>
+                </div>
+            </t>
+        </xpath>
+    </template>
+
+</odoo>

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ── Estende la vista form di res.partner ──────────────────────────── -->
+    <record id="res_partner_view_form_reseller" model="ir.ui.view">
+        <field name="name">res.partner.form.reseller</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <!-- Aggiunge tab "Rivenditore" prima del tab "Note" -->
+            <xpath expr="//notebook/page[@name='notes']" position="before">
+                <page string="Rivenditore"
+                      name="reseller_info"
+                      invisible="not is_reseller">
+                    <group>
+                        <group string="Stato Rivenditore">
+                            <field name="is_reseller"/>
+                            <field name="reseller_state"
+                                   widget="badge"
+                                   decoration-success="reseller_state == 'approved'"
+                                   decoration-danger="reseller_state == 'rejected'"
+                                   decoration-warning="reseller_state == 'draft'"/>
+                            <field name="reseller_application_count"
+                                   string="Richieste"
+                                   invisible="reseller_application_count == 0"/>
+                        </group>
+                        <group string="Listino Prezzi">
+                            <field name="property_product_pricelist"
+                                   options="{'no_create': True}"
+                                   help="Listino prezzi attivo per questo rivenditore"/>
+                        </group>
+                    </group>
+                    <div invisible="reseller_application_count == 0" class="mt-2">
+                        <button name="action_view_reseller_applications"
+                                string="Vedi Richieste Rivenditore"
+                                type="object"
+                                class="btn btn-sm btn-secondary"/>
+                    </div>
+                </page>
+            </xpath>
+
+            <!-- Aggiunge badge "Rivenditore" nel titolo -->
+            <xpath expr="//div[@class='oe_title']" position="inside">
+                <div invisible="not is_reseller" class="mt-1">
+                    <span class="badge text-bg-success" invisible="reseller_state != 'approved'">
+                        <i class="fa fa-store me-1"/> Rivenditore Approvato
+                    </span>
+                    <span class="badge text-bg-warning" invisible="reseller_state != 'draft'">
+                        <i class="fa fa-hourglass-half me-1"/> Rivenditore in Attesa
+                    </span>
+                    <span class="badge text-bg-danger" invisible="reseller_state != 'rejected'">
+                        <i class="fa fa-times me-1"/> Rivenditore Rifiutato
+                    </span>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ── Estende la vista lista di res.partner ─────────────────────────── -->
+    <record id="res_partner_view_list_reseller" model="ir.ui.view">
+        <field name="name">res.partner.list.reseller</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="inside">
+                <field name="is_reseller" optional="show" string="Rivenditore"/>
+                <field name="reseller_state"
+                       optional="show"
+                       string="Stato Riv."
+                       widget="badge"
+                       decoration-success="reseller_state == 'approved'"
+                       decoration-warning="reseller_state == 'draft'"
+                       decoration-danger="reseller_state == 'rejected'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ── Filtro rapido rivenditori nella ricerca partner ───────────────── -->
+    <record id="res_partner_view_search_reseller" model="ir.ui.view">
+        <field name="name">res.partner.search.reseller</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search/filter[@name='supplier']" position="after">
+                <separator/>
+                <filter name="is_reseller"
+                        string="Rivenditori"
+                        domain="[('is_reseller','=',True)]"/>
+                <filter name="reseller_approved"
+                        string="Rivenditori Approvati"
+                        domain="[('is_reseller','=',True),('reseller_state','=','approved')]"/>
+                <filter name="reseller_pending"
+                        string="Rivenditori in Attesa"
+                        domain="[('is_reseller','=',True),('reseller_state','=','draft')]"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

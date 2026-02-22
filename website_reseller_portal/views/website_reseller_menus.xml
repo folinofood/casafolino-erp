@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ── Menu Principale: Rivenditori ─────────────────────────────────── -->
+    <menuitem id="menu_reseller_root"
+              name="Rivenditori"
+              sequence="90"
+              groups="website_reseller_portal.group_reseller_manager,base.group_system"/>
+
+    <!-- ── Richieste ────────────────────────────────────────────────────── -->
+    <menuitem id="menu_reseller_applications"
+              name="Richieste di Registrazione"
+              parent="menu_reseller_root"
+              action="action_reseller_application"
+              sequence="10"/>
+
+    <!-- ── Sottomenu: Configurazione ────────────────────────────────────── -->
+    <menuitem id="menu_reseller_config"
+              name="Configurazione"
+              parent="menu_reseller_root"
+              sequence="50"/>
+
+    <!-- Accesso rapido ai listini prezzi rivenditori -->
+    <record id="action_reseller_pricelists" model="ir.actions.act_window">
+        <field name="name">Listini Rivenditori</field>
+        <field name="res_model">product.pricelist</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('is_reseller_pricelist', '=', True)]</field>
+        <field name="context">{'default_is_reseller_pricelist': True}</field>
+    </record>
+
+    <menuitem id="menu_reseller_pricelists"
+              name="Listini Rivenditori"
+              parent="menu_reseller_config"
+              action="action_reseller_pricelists"
+              sequence="10"/>
+
+    <!-- Accesso rapido ai partner rivenditori -->
+    <record id="action_reseller_partners" model="ir.actions.act_window">
+        <field name="name">Partner Rivenditori</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('is_reseller', '=', True)]</field>
+        <field name="context">{'default_is_reseller': True}</field>
+    </record>
+
+    <menuitem id="menu_reseller_partners"
+              name="Partner Rivenditori"
+              parent="menu_reseller_config"
+              action="action_reseller_partners"
+              sequence="20"/>
+
+</odoo>

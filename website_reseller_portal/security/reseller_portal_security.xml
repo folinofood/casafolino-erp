@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ── Gruppi di Sicurezza ────────────────────────────────────────────── -->
+
+    <record id="group_reseller_manager" model="res.groups">
+        <field name="name">Responsabile Rivenditori</field>
+        <field name="category_id" ref="base.module_category_website_website"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">
+            Può visualizzare, approvare e gestire le richieste dei rivenditori.
+        </field>
+    </record>
+
+    <!-- Regola di Record: i rivenditori nel portale vedono solo i propri dati -->
+    <record id="reseller_application_rule_own" model="ir.rule">
+        <field name="name">Richiesta Rivenditore: Solo le proprie (Portale)</field>
+        <field name="model_id" ref="model_reseller_application"/>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        <field name="domain_force">
+            [('partner_id', 'child_of', user.partner_id.commercial_partner_id.id)]
+        </field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+</odoo>

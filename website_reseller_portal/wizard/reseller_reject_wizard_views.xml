@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="reseller_reject_wizard_view_form" model="ir.ui.view">
+        <field name="name">reseller.reject.wizard.form</field>
+        <field name="model">reseller.reject.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Rifiuto Richiesta Rivenditore">
+                <sheet>
+                    <div class="o_form_view_container">
+                        <group>
+                            <field name="application_id" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="rejection_reason"
+                                   placeholder="Inserisci il motivo del rifiuto che verrà comunicato al richiedente..."
+                                   widget="text"
+                                   nolabel="1"
+                                   style="min-height: 100px;"/>
+                        </group>
+                    </div>
+                </sheet>
+                <footer>
+                    <button name="action_confirm_reject"
+                            string="Conferma Rifiuto"
+                            type="object"
+                            class="btn-danger"/>
+                    <button string="Annulla"
+                            class="btn-secondary"
+                            special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>
